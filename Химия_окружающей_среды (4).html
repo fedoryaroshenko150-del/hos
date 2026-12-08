@@ -1,0 +1,2808 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>Полевой маршрут: Химия окружающей среды</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      /* Canopy palette */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+      --surface-white: #fdfbf7;
+
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+
+      --positive: #2d6a4f;
+      --warning: #b06c1a;
+      --focus: #366948;
+
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      --font-headline: 'Literata', Georgia, serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.10);
+      --shadow-pin: 0 4px 14px rgb(20 26 22 / 0.45);
+      --border-soft: 1px solid rgb(203 197 184 / 0.75);
+      --focus-glow: 0 0 0 3px rgb(54 105 72 / 0.28);
+      --backdrop-scrim: rgb(28 34 29 / 0.62);
+      --overlay-badge: rgb(26 32 27 / 0.78);
+      --overlay-badge-text: #faf6ef;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header & Almanac Strip */
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--border-soft);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: var(--space-xs);
+    }
+    h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      line-height: 1.12;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.2;
+      margin: 0 0 var(--space-sm) 0;
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.25;
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .subtitle {
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 65ch;
+    }
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .meta-pill.is-role {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+
+    /* Canopy 10-station almanac strip */
+    .season-strip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .season-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+    }
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      min-width: 28px;
+      height: 28px;
+      padding: 0 0.35rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      background: var(--surface-container-high);
+      color: var(--secondary);
+      border: 0;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .season-cell:hover:not(:disabled) { transform: translateY(-1px); }
+    .season-cell:disabled { opacity: 0.55; cursor: not-allowed; }
+    .season-cell.is-prep {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+    .season-cell.is-peak {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+    }
+
+    /* Cards & Surfaces */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .card.is-interactive {
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    label.field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    input.text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.6rem 0.9rem;
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--surface-white);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      transition: box-shadow var(--dur-micro) var(--ease-out);
+    }
+    input.text-input.is-error {
+      box-shadow: 0 0 0 2px var(--error);
+    }
+    .error-msg {
+      color: var(--error);
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-top: var(--space-xs);
+      min-height: 1.25em;
+    }
+
+    /* Role Selection Grid */
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .role-card {
+      text-align: left;
+      background: var(--surface-white);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .role-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft-hover);
+    }
+    .role-card.is-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .role-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .role-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+    .role-focus {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+    .role-card.is-selected .role-focus {
+      color: var(--on-primary-container);
+    }
+    .role-desc {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .role-card.is-selected .role-desc {
+      color: var(--on-primary-container);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      padding: 0.65rem 1.25rem;
+      border-radius: var(--rounded);
+      border: 0;
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) { opacity: 0.92; }
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) { background: var(--surface-container-high); }
+    .btn-tertiary {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .btn-danger-outline {
+      background: transparent;
+      color: var(--error);
+      box-shadow: inset 0 0 0 1px var(--error);
+    }
+
+    /* Game Workspace Layout */
+    .game-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .game-layout { grid-template-columns: 1fr; }
+    }
+
+    /* Photorealistic Viewport & Hotspots */
+    .scene-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      min-height: 300px;
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      background: var(--surface-container-high);
+      box-shadow: var(--shadow-soft);
+    }
+    .scene-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .scene-caption-bar {
+      position: absolute;
+      left: var(--space-md);
+      bottom: var(--space-md);
+      background: var(--overlay-badge);
+      color: var(--overlay-badge-text);
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+    }
+    .hotspot-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--surface-white);
+      background: var(--tertiary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-pin);
+      transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+      z-index: 3;
+    }
+    .hotspot-pin:hover {
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+    .hotspot-pin.is-done {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .hotspot-pin::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--surface-white);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .hotspot-pin.is-done::after { opacity: 0; }
+
+    /* Station Inspector Panel */
+    .inspector-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .hotspot-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .hotspot-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--rounded);
+      background: var(--surface-white);
+      border: var(--border-soft);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .hotspot-row:hover {
+      background: var(--surface-container);
+      transform: translateX(2px);
+    }
+    .hotspot-row.is-done {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .hotspot-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      width: 26px;
+      height: 26px;
+      border-radius: var(--rounded-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      flex-shrink: 0;
+    }
+    .hotspot-row.is-done .hotspot-num {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .hotspot-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .hotspot-obj {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .hotspot-sphere {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      opacity: 0.8;
+    }
+
+    .dilemma-box {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .dilemma-box.is-resolved {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Popup Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop-scrim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-dialog {
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--background);
+      color: var(--on-surface);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft-hover);
+      transform: translateY(8px);
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .modal-backdrop.is-open .modal-dialog {
+      transform: translateY(0);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--border-soft);
+      margin-bottom: var(--space-md);
+    }
+    .modal-close {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .option-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--surface-white);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover { background: var(--surface-container-low); }
+    .option-btn.is-chosen {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: 0 0 0 2px var(--primary);
+      font-weight: 600;
+    }
+    .option-letter {
+      font-family: var(--font-label);
+      font-weight: 600;
+      opacity: 0.8;
+    }
+
+    /* Results & Certificate Card */
+    .results-hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .big-grade {
+      font-family: var(--font-headline);
+      font-size: clamp(2.25rem, 1.8rem + 2vw, 3.25rem);
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.05;
+      margin: var(--space-xs) 0;
+    }
+    .block-bars {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+    .bar-track {
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .certificate-preview {
+      background: var(--surface-white);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+      border-top: var(--border-soft);
+      border-bottom: var(--border-soft);
+    }
+    .cert-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .cert-val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .review-item {
+      background: var(--surface-white);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .review-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .review-badge.is-ok {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .review-badge.is-miss {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+    }
+    .hidden { display: none !important; }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-md); }
+      .scene-frame { aspect-ratio: 4 / 3; min-height: 240px; }
+      .hotspot-pin { width: 44px; height: 44px; font-size: 0.95rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="masthead">
+      <div>
+        <div class="kicker">Экологический полевой практикум · 10 локаций</div>
+        <h1>Химия окружающей среды: экспедиция</h1>
+        <p class="subtitle">Исследуйте геосферы Земли, анализируйте реальные объекты на локациях и принимайте решения осознанного потребления. Итоговая оценка формируется только после завершения всего маршрута.</p>
+      </div>
+      <div class="header-meta" id="header-meta">
+        <span class="meta-pill" id="pill-student">Участник не указан</span>
+        <span class="meta-pill is-role hidden" id="pill-role"></span>
+      </div>
+    </header>
+
+    <!-- 10-Station Almanac Progress Strip -->
+    <div class="season-strip hidden" id="route-strip">
+      <span class="season-label" id="route-strip-label">Маршрутный альманах · Локация 1 из 10</span>
+      <div class="season-cells" id="route-cells"></div>
+    </div>
+
+    <!-- VIEW 1: Registration & Role Selection -->
+    <section id="view-setup" class="card is-interactive">
+      <h2>Регистрация участника экспедиции</h2>
+      <p class="subtitle">Укажите ваши данные для итогового аттестационного листа и выберите профессиональную роль. Для каждой роли в тематических блоках маршрута подготовлены уникальные задания.</p>
+
+      <div class="form-grid" style="margin-top: var(--space-md);">
+        <div class="field-group">
+          <label class="field-label" for="input-fio">Фамилия, имя, отчество (ФИО)</label>
+          <input type="text" id="input-fio" class="text-input" placeholder="Например: Соколова Анна Сергеевна" autocomplete="name">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="input-group">Учебная группа</label>
+          <input type="text" id="input-group" class="text-input" placeholder="Например: ХИМ-401">
+        </div>
+      </div>
+
+      <div style="margin-top: var(--space-lg);">
+        <div class="field-label" style="font-family: var(--font-label); font-size: var(--label-size); font-weight: 600;">Выберите вашу роль в экспедиции (6 специализаций)</div>
+        <div class="role-grid" id="role-grid"></div>
+      </div>
+
+      <div id="setup-error" class="error-msg" role="status" aria-live="polite"></div>
+
+      <div class="nav-actions">
+        <span class="season-label">Во время прохождения баллы и правильные ответы скрыты</span>
+        <button type="button" class="btn btn-primary" onclick="startExpedition()">
+          <i data-lucide="compass" style="width:18px;height:18px;"></i>
+          Начать маршрут из 10 локаций
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: Active Location Exploration -->
+    <main id="view-game" class="hidden">
+      <div class="game-layout">
+        <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+          <div class="scene-frame" id="scene-frame">
+            <canvas id="scene-canvas" class="scene-canvas"></canvas>
+            <div class="scene-caption-bar" id="scene-caption">Локация 1</div>
+            <button type="button" class="hotspot-pin" id="pin-0" onclick="openHotspot(0)" aria-label="Активная точка 1">1</button>
+            <button type="button" class="hotspot-pin" id="pin-1" onclick="openHotspot(1)" aria-label="Активная точка 2">2</button>
+            <button type="button" class="hotspot-pin" id="pin-2" onclick="openHotspot(2)" aria-label="Активная точка 3">3</button>
+          </div>
+          <div class="card" id="loc-brief">
+            <div class="kicker" id="loc-kicker">Блок</div>
+            <h2 id="loc-title">Название локации</h2>
+            <p id="loc-desc" style="margin:0; color:var(--on-surface-variant);"></p>
+          </div>
+        </div>
+
+        <aside class="card inspector-card">
+          <div>
+            <div class="kicker">Полевой журнал точки</div>
+            <h3>Объекты наблюдения</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">Нажмите на пронумерованные точки (1, 2, 3) на снимке или в списке ниже. Ответы фиксируются конфиденциально.</p>
+          </div>
+
+          <div class="hotspot-list" id="hotspot-list"></div>
+
+          <div class="dilemma-box" id="dilemma-box">
+            <div class="kicker" style="color:inherit; margin:0;">Экологическая дилемма локации</div>
+            <div id="dilemma-title" style="font-weight:700;"></div>
+            <div id="dilemma-status" style="font-size:0.88rem;"></div>
+            <button type="button" class="btn btn-primary" id="btn-open-dilemma" onclick="openDilemma()">
+              <i data-lucide="scale" style="width:18px;height:18px;"></i>
+              Принять решение
+            </button>
+          </div>
+
+          <div id="loc-nav-msg" class="error-msg"></div>
+
+          <div class="nav-actions" style="border-top: var(--border-soft); padding-top: var(--space-md);">
+            <button type="button" class="btn btn-secondary" id="btn-prev-loc" onclick="prevLocation()">Назад</button>
+            <button type="button" class="btn btn-primary" id="btn-next-loc" onclick="nextLocation()">Следующая локация</button>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end;">
+            <button type="button" class="btn btn-danger-outline" id="btn-reset-game" onclick="confirmReset(this)" style="min-height:36px; font-size:0.85rem; padding:0.35rem 0.75rem;">
+              Сбросить прогресс
+            </button>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- VIEW 3: Final Assessment, Review & Screenshot Card -->
+    <section id="view-results" class="hidden" style="display:flex; flex-direction:column; gap:var(--space-lg);">
+      <div class="results-hero">
+        <div class="card is-leaf-highlight">
+          <div class="kicker" style="color:var(--on-primary-container);">Итоговая оценка освоения курса</div>
+          <div class="big-grade" id="res-grade-text">Отлично (5)</div>
+          <p id="res-summary-text" style="margin:0 0 var(--space-md) 0;"></p>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--space-sm); font-family:var(--font-label); font-size:0.85rem;">
+            <div>
+              <div>Знания курса</div>
+              <strong id="res-knowledge-score" style="font-size:1.25rem;">0 / 30</strong>
+            </div>
+            <div>
+              <div>Осознанность</div>
+              <strong id="res-eco-score" style="font-size:1.25rem;">0 / 100%</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="kicker">Профиль по тематическим блокам</div>
+          <h3>Освоение разделов дисциплины</h3>
+          <div class="block-bars" id="res-block-bars"></div>
+        </div>
+      </div>
+
+      <!-- Exportable / Screenshot Card for Teacher -->
+      <div class="certificate-preview" id="certificate-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <div>
+            <div class="kicker">Аттестационная карточка · Химия окружающей среды</div>
+            <h2 style="margin:0;">Результаты прохождения экспедиции</h2>
+          </div>
+          <span class="meta-pill is-role" id="cert-date-pill">Дата</span>
+        </div>
+
+        <div class="cert-grid">
+          <div>
+            <div class="cert-label">Студент (ФИО)</div>
+            <div class="cert-val" id="cert-fio">—</div>
+          </div>
+          <div>
+            <div class="cert-label">Учебная группа</div>
+            <div class="cert-val" id="cert-group">—</div>
+          </div>
+          <div>
+            <div class="cert-label">Выбранная роль</div>
+            <div class="cert-val" id="cert-role">—</div>
+          </div>
+          <div>
+            <div class="cert-label">Итоговый балл и оценка</div>
+            <div class="cert-val" id="cert-score">—</div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); justify-content:space-between; align-items:center;">
+          <span style="font-size:0.88rem; color:var(--on-surface-variant);">Сделайте скриншот этой карточки или скачайте готовое PNG-изображение для отправки преподавателю.</span>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+            <button type="button" class="btn btn-primary" onclick="downloadCertificatePng()">
+              <i data-lucide="download" style="width:18px;height:18px;"></i>
+              Сохранить карточку (PNG)
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="confirmReset(this)">
+              Пройти маршрут заново
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="kicker">Персональные рекомендации</div>
+        <h2>Векторы развития и осознанного потребления</h2>
+        <div id="res-recommendations" style="display:flex; flex-direction:column; gap:var(--space-sm);"></div>
+      </div>
+
+      <div class="card">
+        <div class="kicker">Подробный разбор экспедиции</div>
+        <h2>Ответы на вопросы (30 точек) и 10 экологических дилемм</h2>
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <button type="button" class="btn btn-primary" id="tab-rev-q" onclick="switchReviewTab('q')">Вопросы по локациям (30)</button>
+          <button type="button" class="btn btn-secondary" id="tab-rev-d" onclick="switchReviewTab('d')">Экологические дилеммы (10)</button>
+        </div>
+        <div class="review-list" id="review-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal for Hotspot Question or Dilemma -->
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div class="kicker" id="modal-kicker">Точка наблюдения</div>
+          <h3 id="modal-title" style="margin:0;">Заголовок</h3>
+        </div>
+        <button type="button" class="modal-close" onclick="closeModal()" aria-label="Закрыть окно">
+          <i data-lucide="x" style="width:20px;height:20px;"></i>
+        </button>
+      </div>
+      <div id="modal-context" style="font-size:0.9rem; color:var(--on-surface-variant); margin-bottom:var(--space-sm);"></div>
+      <div id="modal-question" style="font-weight:700; font-size:1.05rem;"></div>
+      <div class="option-list" id="modal-options"></div>
+      <div id="modal-error" class="error-msg"></div>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-secondary" onclick="closeModal()">Отмена</button>
+        <button type="button" class="btn btn-primary" onclick="submitModalChoice()">Зафиксировать ответ</button>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // 1. ROLES (6 specialized roles)
+    // =========================================================================
+    const ROLES = [
+      { id: `chem`, name: `Химик-эколог`, focus: `Геосферы · Циклы · ПДК`, desc: `Анализирует фоновый состав сред, миграцию и трансформацию веществ, нормы ПДК и биогеохимические балансы.` },
+      { id: `act`, name: `Эко-активист`, focus: `Биоиндикация · Отходы · Океан`, desc: `Оценивает влияние пластика и загрязнителей на биоту, внедряет практики осознанного потребления и общественного контроля.` },
+      { id: `tech`, name: `Инженер-технолог`, focus: `Зелёная химия · Очистка · ПДОК`, desc: `Проектирует безопасные синтезы, газоочистку, замену токсичных растворителей и контроль промышленных сбросов.` },
+      { id: `urb`, name: `Урбанист`, focus: `Город · Водоснабжение · Смог`, desc: `Планирует устойчивую городскую среду: баланс CO₂, ливневые стоки, нормы питьевой воды и снижение техногенной нагрузки.` },
+      { id: `agro`, name: `Агроэколог`, focus: `Педосфера · Гумус · Пестициды`, desc: `Изучает почвенный поглощающий комплекс, деградацию пестицидов, миграцию нитратов и сохранение плодородия.` },
+      { id: `hydro`, name: `Гидробиолог`, focus: `Гидросфера · Трофика · Микропластик`, desc: `Исследует свойства воды, закисление океана, биоаккумуляцию токсикантов в пищевых цепях и санитарную аквакультуру.` }
+    ];
+
+    const BLOCK_NAMES = {
+      atm: `Атмосфера и климат`,
+      hyd: `Гидросфера и водопользование`,
+      lit: `Литосфера и почвы`,
+      bio: `Биосфера и циклы веществ`,
+      tox: `Экотоксиканты и зелёная химия`
+    };
+
+    // =========================================================================
+    // 2. 10 LOCATIONS, 3 OBJECT-LOCKED HOTSPOTS EACH, ROLE-SPECIFIC QUESTIONS
+    //    AND 10 CONSCIOUS CONSUMPTION DILEMMAS
+    // =========================================================================
+    const LOCATIONS = [
+      {
+        id: 0,
+        title: `Истоки биосферы: горное озеро`,
+        kicker: `Локация 01 · Фоновые геосферы`,
+        desc: `Высокогорная долина, где практически отсутствует прямое промышленное воздействие. Здесь легко наблюдать естественный баланс солнечной энергии, воды и горных пород.`,
+        sceneType: `alpine`,
+        hotspots: [
+          {
+            x: 50, y: 17, obj: `Небо и солнечные лучи над хребтом`, sphere: `Атмосфера`, block: `atm`,
+            core: {
+              q: `Какова средняя интенсивность солнечного излучения, поступающего на верхнюю границу атмосферы Земли (единственного значимого источника энергии биосферы)?`,
+              opts: [`Около 342 Вт/м²`, `Около 50 Вт/м²`, `Около 1800 Вт/м²`],
+              ans: 0,
+              exp: `Согласно лекции 11, поток солнечной радиации на верхней границе атмосферы составляет в среднем ~342 Вт/м².`
+            }
+          },
+          {
+            x: 48, y: 69, obj: `Горное ледниковое озеро`, sphere: `Гидросфера`, block: `hyd`,
+            byRole: {
+              chem: { q: `При какой температуре природная вода в озере достигает максимальной плотности (1 г/см³), препятствуя промерзанию водоёма до дна?`, opts: [`При +4 °C`, `При 0 °C`, `При +10 °C`], ans: 0, exp: `Максимум плотности воды при +4 °C заставляет более лёгкую холодную воду и лёд (916,8 кг/м³) оставаться на поверхности тепловым барьером.` },
+              act: { q: `Какая доля от общего запаса воды в гидросфере Земли сегодня фактически пригодна для использования человеком (пресная доступная вода)?`, opts: [`Около 0,3% (~4 млн км³)`, `Около 12%`, `Около 25%`], ans: 0, exp: `Пресной воды лишь ~3% от вод суши, а из-за недоступности ледников и глубоких подземных вод пригодно всего 0,3% гидросферы.` },
+              tech: { q: `Какое свойство воды при замерзании обеспечивает природное вымерзание примесей и формирование чистого льда?`, opts: [`Высокая температура замерзания (0 °C) и аномальное расширение кристалла`, `Нулевая диэлектрическая постоянная`, `Отсутствие электролитической диссоциации`], ans: 0, exp: `При кристаллизации воды примеси вытесняются из кристаллической решётки льда, обеспечивая её очистку.` },
+              urb: { q: `Сколько % поверхности Земли занимает Мировой океан, выступающий главным регулятором климата благодаря высокой теплоёмкости воды?`, opts: [`71% поверхности Земли`, `42% поверхности Земли`, `88% поверхности Земли`], ans: 0, exp: `Океан занимает 71% поверхности планеты (средняя глубина 4 км, объём 1 370 323 тыс. км³, 94,201% гидросферы).` },
+              agro: { q: `Какую долю общего запаса гидросферы составляет почвенная влага — ключевой резервуар для корневого питания растений?`, opts: [`0,005% (около 75 тыс. км³)`, `4,42% (60 000 тыс. км³)`, `1,65% (24 000 тыс. км³)`], ans: 0, exp: `По таблице 8.1 объём почвенной влаги составляет 75 тыс. км³, или 0,005% от всей воды гидросферы.` },
+              hydro: { q: `Каков примерный объём биологической воды, содержащейся в живых организмах и растениях (около 80% их массы)?`, opts: [`1120 км³ (1120 млрд т)`, `14 тыс. км³`, `230 тыс. км³`], ans: 0, exp: `При общей массе живого вещества ~1400 млрд т и среднем содержании воды 80% масса биологической воды равна 1120 млрд т (1120 км³).` }
+            }
+          },
+          {
+            x: 20, y: 78, obj: `Скальный склон и горный грунт`, sphere: `Литосфера`, block: `lit`,
+            byRole: {
+              chem: { q: `Как называется среднее содержание химического элемента в земной коре, введённое А. Е. Ферсманом?`, opts: [`Кларк элемента`, `Коэффициент биофильности`, `Предельно допустимый фон`], ans: 0, exp: `Кларк элемента — фундаментальная величина геохимии и химии окружающей среды, отражающая природный фон.` },
+              act: { q: `Что, согласно главному тезису лекции 9, представляет собой загрязнение среды тяжёлыми металлами по геохимической сути?`, opts: [`Обратный процесс — антропогенное рассеяние сконцентрированных природой запасов`, `Образование новых химических элементов`, `Полное исчезновение элементов из биосферы`], ans: 0, exp: `Природа концентрирует руды в месторождениях, а техногенная деятельность рассеивает их в биосфере, нарушая баланс.` },
+              tech: { q: `Какой фундаментальный закон лежит в основе составления материальных балансов загрязнителей при их переходе из пород в воду и воздух?`, opts: [`Закон сохранения массы`, `Правило 10% Линдемана`, `Закон минимума Либиха`], ans: 0, exp: `Вещество, поступившее в одну геосферу, не исчезает бесследно, а перераспределяется между геосферами.` },
+              urb: { q: `Какую долю поверхности суши занимают осадочные породы, примерно наполовину имеющие биогенное происхождение?`, opts: [`Около 75%`, `Около 15%`, `Около 98%`], ans: 0, exp: `Осадочные породы (известняки, сланцы, уголь) покрывают около 75% поверхности суши (лекции 6–7).` },
+              agro: { q: `Какие три типа выветривания горных пород формируют минеральную основу будущих почв?`, opts: [`Физическое, химическое и биологическое`, `Только термическое и ледниковое`, `Радиационное, вулканическое и гравитационное`], ans: 0, exp: `Горные породы разрушаются и преобразуются за счёт физического, химического и биологического выветривания.` },
+              hydro: { q: `Почему при оценке влияния минерального состава пород на водоём недостаточно знать только общую концентрацию элемента?`, opts: [`Биодоступность и токсичность определяются формой нахождения вещества`, `Все элементы одинаково растворимы при любом pH`, `Донные отложения никогда не обмениваются ионами с водой`], ans: 0, exp: `Ключевой принцип курса: форма нахождения вещества часто важнее для токсичности, чем его валовая концентрация.` }
+            }
+          }
+        ],
+        dilemma: {
+          title: `Питьевой режим в походе по заповедной зоне`,
+          prompt: `Вы готовите рюкзак для всей команды на дневной маршрут к высокогорному озеру. Как обеспечить всех питьевой водой?`,
+          opts: [
+            { text: `Закупить упаковку одноразовых ПЭТ-бутылок 0,5 л — их удобно раздать и выкинуть на стоянке.`, eco: 0 },
+            { text: `Взять индивидуальные многоразовые фляги и общий фильтр/кипячёную воду из расчёта маршрута.`, eco: 2 },
+            { text: `Взять пару больших 5-литровых ПЭТ-канистр в машину сопровождения и одноразовые стаканчики.`, eco: 1 }
+          ],
+          bestExp: `Отказ от воды в одноразовых ПЭТ-бутылках и переход на многоразовую тару предотвращают накопление полимерного мусора в рекреационных зонах (рекомендация кампании ООН «Чистое море»).`
+        }
+      },
+      {
+        id: 1,
+        title: `Урбанизированный мегаполис и смог`,
+        kicker: `Локация 02 · Городская среда`,
+        desc: `Крупный промышленно-транспортный центр на берегу реки. Над кварталами видна фотохимическая дымка, а ливневые стоки устремляются к водотоку.`,
+        sceneType: `city`,
+        hotspots: [
+          {
+            x: 72, y: 20, obj: `Дымные шлейфы и городская дымка`, sphere: `Атмосфера`, block: `atm`,
+            byRole: {
+              chem: { q: `Какая частица играет роль главного «окислительного очистителя» тропосферы, инициирующего трансформацию примесей?`, opts: [`Гидроксил-радикал (•OH)`, `Инертный газ аргон (Ar)`, `Молекулярный азот (N₂)`], ans: 0, exp: `Гидроксил-радикал •OH определяет окислительную способность тропосферы и запускает удаление многих загрязнителей.` },
+              act: { q: `Чем лос-анджелесский (фотохимический) смог принципиально отличается от классического лондонского смога?`, opts: [`Образуется при ярком солнце из NOₓ и углеводородов с появлением озона и ПАН`, `Возникает только зимой при высокой влажности и сжигании угля`, `Состоит исключительно из водяного пара`], ans: 0, exp: `Лондонский смог — восстановительный (SO₂ + сажа + туман), лос-анджелесский — окислительный фотохимический.` },
+              tech: { q: `Что измеряет среднесуточная предельно допустимая концентрация (ПДКсс) загрязнителя в атмосферном воздухе населённых мест?`, opts: [`Концентрацию, не оказывающую прямого или косвенного вредного действия при длительном воздействии`, `Максимальный разовый выброс за 20 минут`, `Концентрацию только в цехе рабочей зоны (8 часов)`], ans: 0, exp: `ПДКмр защищает от рефлекторных реакций за 20–30 мин, ПДКсс — от хронического воздействия, ПДКрз — для рабочей зоны.` },
+              urb: { q: `Какой метод расчёта используют урбанисты для определения необходимой площади городских лесов и парков?`, opts: [`Расчёт биомассы древостоя, компенсирующей антропогенный CO₂ от сжигания топлива`, `Подсчёт только количества уличных фонарей`, `Измерение скорости течения ливневых вод`], ans: 0, exp: `В практикуме НГАУ (занятие 3) площадь зелёных насаждений рассчитывается по поглощению CO₂ и выделению O₂ древесиной.` },
+              agro: { q: `Какое воздействие на городские и пригородные растения оказывает выброс SO₂ и NOₓ с образованием кислотных осадков?`, opts: [`Угнетение фотосинтеза, хлороз листвы и закисление почв`, `Ускорение фиксации атмосферного азота без вреда`, `Полная защита от насекомых-вредителей`], ans: 0, exp: `SO₂ и NOₓ окисляются в атмосфере до H₂SO₄ и HNO₃, вызывая кислотные дожди и деградацию растительности.` },
+              hydro: { q: `Как атмосферные выбросы тяжелых металлов (с температурой и частицами при сжигании угля и мусора) попадают в водные экосистемы?`, opts: [`Через сухое оседание аэрозолей и вымывание осадками в поверхностный сток`, `Только путём прямого закачивания в глубокие артезианские горизонты`, `Тяжёлые металлы полностью распадаются в тропосфере`], ans: 0, exp: `Атмосферный перенос и смыв с непроницаемых городских поверхностей переносят ТМ в реки и водоёмы.` }
+            }
+          },
+          {
+            x: 45, y: 74, obj: `Городская река и ливневый сток`, sphere: `Гидросфера`, block: `hyd`,
+            core: {
+              q: `Каково среднее городское водопотребление на одного человека в сутки и какую долю в нём занимают хозяйственно-питьевые нужды?`,
+              opts: [`450 л/сутки; 50% — хозяйственно-питьевые нужды`, `80 л/сутки; 90% — хозяйственно-питьевые нужды`, `1200 л/сутки; 10% — хозяйственно-питьевые нужды`],
+              ans: 0,
+              exp: `Согласно лекции 12, среднее городское водопотребление равно 450 л/сут на человека (50% хоз-питьевые, 20% коммунально-бытовые, 30% производственные).`
+            }
+          },
+          {
+            x: 18, y: 77, obj: `Придорожный газон и листва деревьев`, sphere: `Педосфера и биота`, block: `lit`,
+            byRole: {
+              chem: { q: `К какой группе относят железо, медь, цинк и кобальт, если их атомная масса > 50?`, opts: [`Тяжёлые металлы (эссенциальные микроэлементы, токсичные при превышении ПДК)`, `Радионуклиды первой группы`, `Стойкие органические загрязнители (СОЗ)`], ans: 0, exp: `Тяжёлые металлы (Ar > 50) включают как токсиканты (Pb, Cd, Hg), так и жизненно важные микроэлементы, опасные в избытке.` },
+              act: { q: `Почему метод биоиндикации (например, по площади ассимиляционной поверхности листьев) часто используют в общественном мониторинге?`, opts: [`Он отражает суммарный биологический отклик среды без дорогого лабораторного оборудования`, `Он полностью заменяет хроматографию для точного расчёта нанограммов`, `Листья реагируют только на радиацию`], ans: 0, exp: `Биоиндикация фиксирует интегральное воздействие загрязнителей на живые организмы доступными полевыми методами.` },
+              tech: { q: `Какие вещества из городского автодорожного стока и выхлопов особенно опасны как канцерогены и накапливаются в гумусовом горизонте A?`, opts: [`Полициклические ароматические углеводороды (ПАУ) и нефтепродукты`, `Обычные гидрокарбонаты кальция`, `Молекулярный аргон`], ans: 0, exp: `ПАУ и нефтепродукты малорастворимы, токсичны, канцерогенны и концентрируются в верхнем гумусовом горизонте.` },
+              urb: { q: `Почему непроницаемые поверхности мегаполиса (асфальт, крыши, парковки) усиливают загрязнение водных объектов во время ливней?`, opts: [`Они концентрируют бензин, масла, ТМ и смывают их залповым стоком в реки`, `Они полностью нейтрализуют нефтепродукты`, `Они увеличивают инфильтрацию воды в глубокие водоносные пласты`], ans: 0, exp: `Городской ливневый сток с дорог и парковок — один из главных неточечных источников углеводородов и металлов.` },
+              agro: { q: `Какой показатель используют для гигиенического нормирования загрязнения городских и сельскохозяйственных почв с учётом землепользования?`, opts: [`ОДК — ориентировочно допустимая концентрация`, `Коли-титр водоёма`, `Индекс GWP`], ans: 0, exp: `ОДК почв устанавливается дифференцированно с учётом типа почв и характера землепользования (лекция 17).` },
+              hydro: { q: `Как снежный покров в городе используется экологами весной при оценке влияния атмосферы на гидросферу?`, opts: [`Как универсальный накопитель-индикатор выпавших загрязняющих веществ за зиму`, `Только для измерения альбедо асфальта`, `Снег не удерживает аэрозоли и тяжелые металлы`], ans: 0, exp: `Анализ талой воды снежного покрова показывает накопленную за зиму нагрузку металлов и кислотных осадков.` }
+            }
+          }
+        ],
+        dilemma: {
+          title: `Ежедневная логистика и городская мобильность`,
+          prompt: `Вам нужно регулярно добираться до университета (6 км через загруженный центр города). Какой вариант вы выберете на семестр?`,
+          opts: [
+            { text: `Заказывать одиночное такси каждый день — быстрее и комфортнее в любую погоду.`, eco: 0 },
+            { text: `Комбинировать общественный электротранспорт и велосипед/пешую ходьбу в хорошую погоду.`, eco: 2 },
+            { text: `Ездить на личном автомобиле с бензиновым двигателем, стараясь избегать пробок.`, eco: 1 }
+          ],
+          bestExp: `Выбор электротранспорта и активной мобильности напрямую сокращает выбросы NOₓ, предшественников фотохимического смога, а также износ автошин — источник №1 микропластика.`
+        }
+      },
+      {
+        id: 2,
+        title: `Аграрный ландшафт и пестицидный след`,
+        kicker: `Локация 03 · Агроэкосистема`,
+        desc: `Обработка сельскохозяйственного поля. Опрыскиватель создаёт аэрозольный шлейф, рядом виден пахотный слой чернозёма и дренажный канал к реке.`,
+        sceneType: `agro`,
+        hotspots: [
+          {
+            x: 37, y: 28, obj: `Аэрозольный шлейф опрыскивателя`, sphere: `Атмосфера`, block: `atm`,
+            core: {
+              q: `Во сколько раз увеличивается дальность сноса частиц пестицида при уменьшении их диаметра со 100 мкм до 25 мкм (при падении с высоты 5 м)?`,
+              opts: [`В 16 раз (с 11,2 м до 179,2 м)`, `В 2 раза (с 11,2 м до 22,4 м)`, `Не зависит от диаметра частиц`],
+              ans: 0,
+              exp: `По таблице 2.8 снос частиц 100 мкм с 5 м составляет 11,2 м, а 25 мкм — 179,2 м (в 16 раз дальше); переход на гранулы и микрокапсулы сводит испарение к нулю.`
+            }
+          },
+          {
+            x: 24, y: 74, obj: `Пахотный горизонт чернозёма`, sphere: `Педосфера`, block: `lit`,
+            byRole: {
+              chem: { q: `Что означает высокий коэффициент биологического усилия (КБУ) при невысоком коэффициенте биодеградации (КБД) пестицида?`, opts: [`Препарат очень персистентен (устойчив) и медленно разрушается в среде`, `Препарат распадается за несколько часов без остатка`, `Препарат мгновенно улетучивается в стратосферу`], ans: 0, exp: `КБД отражает скорость деградации, а КБУ — усилие организмов на разложение: высокий КБУ означает высокую устойчивость.` },
+              act: { q: `Через какой минимальный срок разрешены работы с рыхлением почвы после внесения стойких пестицидов?`, opts: [`Через 2 недели (без рыхления — через 1 неделю)`, `На следующий день (через 24 часа)`, `Через 6 месяцев`], ans: 0, exp: `Регламент безопасности (раздел 2.7.4): без рыхления — через 1 неделю, с обработкой почвы — через 2 недели.` },
+              tech: { q: `Какая группа современных инсектицидов применяется вместо стойких хлорорганических соединений, но требует контроля токсичных метаболитов?`, opts: [`Легкоразлагаемые карбамидные, фосфорорганические и пиретроидные препараты`, `Ртутьорганические протравители (гранозан)`, `Стойкие диоксины`], ans: 0, exp: `Карбамидные, ФОС и пиретроиды легче разлагаются, однако некоторые промежуточные продукты их распада высокотоксичны.` },
+              urb: { q: `Как организуется санитарное нормирование остатков пестицидов непосредственно в продуктах питания для защиты горожан?`, opts: [`Устанавливается ПДОК (мг/кг продукта), координируемое ФАО и ВОЗ`, `Проверяется только цвет кожуры плода`, `Нормируется только содержание воды в почве`], ans: 0, exp: `Предельно допустимое остаточное количество (ПДОК) гарантирует безопасность пищевой продукции для человека.` },
+              agro: { q: `Почему в чернозёмах ёмкость катионного обмена (ЕКО) и удержание веществ выше, чем в песчаных почвах?`, opts: [`Из-за высокого содержания гумуса и глинистых минералов в почвенном поглощающем комплексе (ППК)`, `Из-за отсутствия почвенных микроорганизмов`, `Из-за нулевой пористости чернозёма`], ans: 0, exp: `ППК чернозёма богат гуминовыми кислотами и коллоидами, поэтому его ЕКО значительно выше, чем у песков.` },
+              hydro: { q: `При какой растворимости в воде пестициды обладают наиболее высокой склонностью к бионакоплению в беспозвоночных и по цепям питания?`, opts: [`При пониженной растворимости (менее 0,1 мг/л)`, `Только при растворимости свыше 500 г/л`, `Растворимость не влияет на биоаккумуляцию`], ans: 0, exp: `Малорастворимые липофильные соединения (< 0,1 мг/л) активно накапливаются в живых организмах сверх уровня среды.` }
+            }
+          },
+          {
+            x: 78, y: 68, obj: `Дренажный канал и сток с поля`, sphere: `Гидросфера`, block: `hyd`,
+            byRole: {
+              chem: { q: `Какой норматив ПДК в воде установлен для гербицида «Симазин» согласно таблице 2.9?`, opts: [`Присутствие в воде не допускается`, `Допускается до 2,0 мг/л`, `Допускается до 0,5 мг/л`], ans: 0, exp: `Согласно табл. 2.9, для симазина ПДК в воздухе 0,2 мг/м³, а в воде его наличие не допускается вовсе.` },
+              act: { q: `На какую долю мировых запасов пресной воды приходится главный потребитель — сельское хозяйство?`, opts: [`Около 70% всех используемых пресных вод`, `Около 10%`, `Менее 5%`], ans: 0, exp: `Сельское хозяйство потребляет около 70% доступной пресной воды (лекция 12).` },
+              tech: { q: `Почему массовый отказ от всех пестицидов без замены агротехнологий вызывает экономическую дилемму?`, opts: [`Продуктивность может упасть на ~30%, а стоимость продукции вырасти на 50–70%`, `Урожайность мгновенно удвоится`, `Потребуется в 10 раз больше фосфатных руд`], ans: 0, exp: `В курсе приведены оценки по США: резкий отказ без альтернатив ведёт к -30% продукции и +50–70% цены; выход — точные микрокапсулы и биозащита.` },
+              urb: { q: `Какова предельно допустимая концентрация нитрат-иона (NO₃⁻) в питьевой воде по стандартам водоснабжения?`, opts: [`Не более 45–50 мг/л`, `Не более 500 мг/л`, `Не более 0,01 мг/л`], ans: 0, exp: `Превышение порога 45–50 мг/л нитратов делает воду опасной (риск метгемоглобинемии).` },
+              agro: { q: `Какую экологическую проблему в открытых водоёмах запускает вымывание азотных и фосфорных удобрений с полей?`, opts: [`Эвтрофикацию — бурное «цветение» водорослей и последующий дефицит кислорода`, `Опреснение Мирового океана`, `Усиление озонового слоя`], ans: 0, exp: `Избыток N и P стимулирует рост цианобактерий и водорослей, их отмирание вызывает замор рыбы от аноксии.` },
+              hydro: { q: `Какие три группы процессов обеспечивают естественное самоочищение рек и каналов от поступивших органических примесей?`, opts: [`Физические, химические и биологические процессы`, `Только тектоническое захоронение`, `Только ультрафиолетовый распад без участия микроорганизмов`], ans: 0, exp: `Самоочищение водоёмов складывается из разбавления/осаждения (физические), окисления/гидролиза (химические) и биодеградации (биологические).` }
+            }
+          }
+        ],
+        dilemma: {
+          title: `Выбор овощей и сезонное питание`,
+          prompt: `В магазине есть несезонные тепличные томаты в пластиковом лотке из другой страны, местные сезонные овощи в развес и продукты с проверенной органической маркировкой (дороже на 25%). Что вы берёте на ужин?`,
+          opts: [
+            { text: `Импортные томаты в жёстком пластиковом контейнере — они выглядят идеально гладкими.`, eco: 0 },
+            { text: `Местные сезонные овощи в свою тканевую сумку (авоську), чередуя с экосертифицированными.`, eco: 2 },
+            { text: `Тепличные овощи, но переложенные в тонкий одноразовый фасовочный пакет.`, eco: 1 }
+          ],
+          bestExp: `Локальные сезонные продукты без избыточной пластиковой упаковки минимизируют углеродный след транспортировки и снижают поток одноразового полимерного мусора.`
+        }
+      },
+      {
+        id: 3,
+        title: `Теплоэлектростанция и углеродный цикл`,
+        kicker: `Локация 04 · Энергетика и ископаемое топливо`,
+        desc: `Промышленная площадка ТЭС у крупного водохранилища. Видны дымовые трубы, градирни, пруд-охладитель и штабель каменного угля.`,
+        sceneType: `powerplant`,
+        hotspots: [
+          {
+            x: 34, y: 18, obj: `Дымовые трубы и выбросы парниковых газов`, sphere: `Атмосфера`, block: `atm`,
+            byRole: {
+              chem: { q: `Относительно какого эталонного газа рассчитывается 100-летний потенциал глобального потепления (GWP = 1)?`, opts: [`Диоксида углерода (CO₂)`, `Метана (CH₄)`, `Закиси азота (N₂O)`], ans: 0, exp: `CO₂ принят за эталон с GWP = 1, а CH₄ и N₂O имеют существенно более высокий GWP на 100-летнем горизонте.` },
+              act: { q: `К каким прогнозируемым последствиям для гидросферы приведёт глобальное потепление на 2–4 °C?`, opts: [`Таяние ледников, подъём уровня океана до ~20 м и рост осадков на ~15%`, `Полное высыхание всех океанов`, `Понижение уровня океана на 10 м`], ans: 0, exp: `Лекция 12 предупреждает: подъём уровня моря затопит прибрежные склады токсичных отходов и увеличит долю солёной воды.` },
+              tech: { q: `Какой газ помимо CH₄, C₂H₆, C₃H₈ может присутствовать в газообразном топливе и требует очистки из-за риска кислотных дождей?`, opts: [`Сероводород (H₂S) и диоксид серы (SO₂)`, `Гелий (He)`, `Молекулярный водород (H₂)`], ans: 0, exp: `Присутствие H₂S в газе при сжигании даёт SO₂ — ключевой предшественник сернокислотных осадков.` },
+              urb: { q: `Почему антропогенное сжигание ископаемого топлива создаёт дисбаланс в глобальном цикле углерода?`, opts: [`Оно во много раз быстрее естественного геологического возврата углерода в атмосферу`, `Углерод при горении исчезает из природы`, `Растения перестают поглощать CO₂ выше 100 ppm`], ans: 0, exp: `Лекция 12: человек «ускоряет» оборот геологических резервуаров, выбрасывая углерод быстрее, чем океан и биота успевают его связывать.` },
+              agro: { q: `Как антропогенный рост CO₂ и потепление климата связаны с устойчивостью почв и урожаев?`, opts: [`Изменяются режим осадков, скорость выветривания и минерализации гумуса`, `Почвы автоматически превращаются в чернозём`, `Пестициды перестают разлагаться микроорганизмами`], ans: 0, exp: `Гидрологический и углеродный циклы тесно связаны (лекция 11): рост температуры ускоряет засухи и окисление гумуса.` },
+              hydro: { q: `Какой химический эффект вызывает поглощение избыточного антропогенного CO₂ поверхностными водами Мирового океана?`, opts: [`Закисление океана (снижение pH с 8,2 до ≈8,05)`, `Повышение pH океана до 11,0`, `Мгновенное замерзание экваториальных вод`], ans: 0, exp: `Растворение CO₂ образует угольную кислоту, снижая pH и угрожая карбонатным скелетам кораллов и моллюсков.` }
+            }
+          },
+          {
+            x: 75, y: 65, obj: `Водохранилище-охладитель ТЭС`, sphere: `Гидросфера`, block: `hyd`,
+            core: {
+              q: `Какой порядок годового расхода воды характерен для крупной теплоэлектростанции (по данным лекции 12)?`,
+              opts: [`Около 300 км³ в год`, `Около 0,001 км³ в год`, `Около 50 000 км³ в год`],
+              ans: 0,
+              exp: `Теплоэнергетика — один из крупнейших водопользователей промышленности: ТЭС расходует до ~300 км³/год (в основном на охлаждение), а средний химкомбинат — 1–2 млн м³/сут.`
+            }
+          },
+          {
+            x: 16, y: 76, obj: `Угольный склад и зольная площадка`, sphere: `Литосфера`, block: `lit`,
+            byRole: {
+              chem: { q: `Как изменяется атомное отношение H/C в ряду стадий углефикации от торфа к антрациту?`, opts: [`Последовательно уменьшается (растёт доля углерода)`, `Резко возрастает до бесконечности`, `Остаётся строго постоянным`], ans: 0, exp: `В ходе метаморфизма (торф → бурый уголь → каменный → антрацит) теряются летучие O, H, N и растёт углеродистость.` },
+              act: { q: `Какая группа экологически опасных веществ нередко концентрируется в золе и выбросах при сжигании угля и ТБО?`, opts: [`Тяжёлые металлы и естественные радионуклиды`, `Только чистая поваренная соль`, `Исключительно кислород и азот`], ans: 0, exp: `В угольной золе концентрируются примеси тяжёлых металлов (As, Pb, Hg, Cd) и радиоактивные изотопы.` },
+              tech: { q: `Какое устройство применяют на промышленных тепловых агрегатах для улавливания твёрдых зольных аэрозолей из дымовых газов?`, opts: [`Электрофильтры, циклоны и рукавные фильтры`, `Обычные песчаные пляжи`, `Двустворчатые моллюски в воздухе`], ans: 0, exp: `Очистка газов от аэрозолей (лекция 11/промышленная экология) опирается на инерционные, электростатические и фильтровальные аппараты.` },
+              urb: { q: `Почему размещение складов токсичной золы и химпроизводств в низких прибрежных зонах опасно при изменении климата?`, opts: [`При подъёме уровня воды они могут быть затоплены с масштабным загрязнением акватории`, `Влага делает тяжёлые металлы безвредными`, `Зола превращается в плодородный гумус за сутки`], ans: 0, exp: `Затопление складов токсичных отходов и промышленных площадок создаёт риск залпового химического загрязнения вод.` },
+              agro: { q: `Какие два взгляда на происхождение глубокого метана рассматриваются в курсе (лекция 14)?`, opts: [`Органический генезис и абиогенный синтез (теория Кудрявцева и Т. Голда)`, `Только фотосинтез на поверхности листьев`, `Исключительно испарение морской воды`], ans: 0, exp: `Лекция 14 сопоставляет биогенную (осадочную) и абиогенную (глубинную) гипотезы генезиса метана.` },
+              hydro: { q: `Что происходит с растворимостью кислорода (O₂) в пруду-охладителе при тепловом загрязнении (повышении температуры воды)?`, opts: [`Растворимость O₂ падает, а скорость его потребления биотой растёт`, `Растворимость O₂ удваивается`, `Температура не влияет на газы в воде`], ans: 0, exp: `При нагреве воды растворимость газов снижается, что в сочетании с ростом дыхания организмов приводит к дефициту кислорода.` }
+            }
+          }
+        ],
+        dilemma: {
+          title: `Энергосбережение в общежитии и дома`,
+          prompt: `Зимой в комнате стало жарко от батарей, а электроприборы работают круглосуточно в режиме ожидания. Как вы поступите?`,
+          opts: [
+            { text: `Открою форточку настежь на весь день, оставив все приборы и свет включёнными.`, eco: 0 },
+            { text: `Отрегулирую терморегулятор/проветрю залпово и отключу неиспользуемую технику из розетки.`, eco: 2 },
+            { text: `Просто прикрою окно, но компьютер и обогреватель оставлю работать в фоне.`, eco: 1 }
+          ],
+          bestExp: `Залповое проветривание и отключение фантомных нагрузок снижают потребление тепловой и электрической энергии, уменьшая выбросы парниковых газов и золы на ТЭС.`
+        }
+      },
+      {
+        id: 4,
+        title: `Стратосфера и станция мониторинга`,
+        kicker: `Локация 05 · Озоновый экран и контроль воздуха`,
+        desc: `Высокогорная обсерватория контроля атмосферы на рассвете. В небе — тонкая голубая полоса стратосферного озона, на площадке — лидар и метеопост на снежнике.`,
+        sceneType: `observatory`,
+        hotspots: [
+          {
+            x: 52, y: 15, obj: `Голубой горизонт стратосферного озона`, sphere: `Атмосфера (стратосфера)`, block: `atm`,
+            core: {
+              q: `Почему один атом хлора, высвободившийся из фреонов в стратосфере, способен разрушить до 100 000 молекул озона (O₃)?`,
+              opts: [`Хлор выступает катализатором в циклической цепной реакции, регенерируясь после разрушения O₃`, `Хлор превращает озон в тяжёлые металлы`, `Хлор навсегда связывает весь азот атмосферы`],
+              ans: 0,
+              exp: `Cl + O₃ → ClO + O₂; ClO + O → Cl + O₂. Атом хлора возвращается в цикл снова и снова, поэтому Монреальский протокол (1987) запретил ХФУ.`
+            }
+          },
+          {
+            x: 29, y: 49, obj: `Лидар и посты химического мониторинга`, sphere: `Аналитический контроль`, block: `tox`,
+            byRole: {
+              chem: { q: `Какой хроматографический метод используют для анализа летучих органических соединений и фреонов в пробах воздуха?`, opts: [`Газовая хроматография (ГХ)`, `Титрование жёсткости трилоном Б`, `Только визуальная биоиндикация`], ans: 0, exp: `Летучие и термостабильные газы разделяют методом газовой хроматографии, а тяжёлые нелетучие соединения (ПАУ, пестициды) — ВЭЖХ.` },
+              act: { q: `Какое международное соглашение 1987 года стало успешным примером остановки разрушения озонового слоя?`, opts: [`Монреальский протокол`, `Стокгольмская конвенция о СОЗ 2001 года`, `Водный кодекс`], ans: 0, exp: `Монреальский протокол по веществам, разрушающим озоновый слой (1987), позволил озоновому щиту начать частичное восстановление.` },
+              tech: { q: `Какие четыре реакции описывают естественный фотохимический баланс образования и распада стратосферного озона?`, opts: [`Цикл Чепмена`, `Процесс Габера — Боша`, `Цикл лимонной кислоты`], ans: 0, exp: `Цикл Чепмена (O₂ + hν → 2O; O + O₂ + M → O₃ + M; O₃ + hν → O₂ + O; O + O₃ → 2O₂) поддерживает равновесие озонового экрана.` },
+              urb: { q: `Зачем при оценке загрязнения города рассчитывают интегральные индексы качества атмосферы вместо одного показателя?`, opts: [`Они учитывают совместное действие нескольких примесей (пыль, SO₂, NO₂, CO, формальдегид) по отношению к ПДК`, `Они измеряют только температуру воздуха`, `Они заменяют приборы на метеостанции`], ans: 0, exp: `Интегральные индексы (например, ИЗА) позволяют сопоставить реальную нагрузку с нормативами ПДК по комплексу веществ.` },
+              agro: { q: `Какую опасность для наземных растений и агроценозов несёт истончение озонового слоя?`, opts: [`Рост жёсткого УФ-облучения поверхности Земли, повреждающего ДНК и хлорофилл`, `Вымерзание почвы летом`, `Прекращение испарения воды`], ans: 0, exp: `Увеличение потока УФ-B радиации подавляет фотосинтез и снижает продуктивность как растений суши, так и фитопланктона.` },
+              hydro: { q: `В чём отличие роли озона в стратосфере от его роли в приземной тропосфере?`, opts: [`В стратосфере O₃ защищает от УФ-лучей, а в тропосфере это токсичный компонент фотохимического смога`, `Озон токсичен только для рыб`, `Озон в тропосфере полностью безвреден для лёгких`], ans: 0, exp: `Стратосферный озон — «хороший» (УФ-экран), а тропосферный — сильный окислитель и загрязнитель воздуха.` }
+            }
+          },
+          {
+            x: 68, y: 75, obj: `Снежный покров и талая влага`, sphere: `Гидросфера (твёрдая фаза)`, block: `hyd`,
+            byRole: {
+              chem: { q: `Какие сильные минеральные кислоты формируют химическую природу «кислотных дождей» и кислого снега?`, opts: [`Серная (H₂SO₄) и азотная (HNO₃) кислоты`, `Угольная и кремниевая кислоты`, `Стеариновая и олеиновая кислоты`], ans: 0, exp: `Антропогенные выбросы SO₂ и NOₓ окисляются в атмосфере при участии •OH и влаги до H₂SO₄ и HNO₃.` },
+              act: { q: `Что отражает статус «озонового слоя» в модели планетарных границ Й. Рокстрёма (лекция 18)?`, opts: [`Он остаётся в зоне внимания, но частично восстановился благодаря мерам`, `Он полностью исчез без следа`, `Он никогда не подвергался угрозе`], ans: 0, exp: `Озоновый слой — редкий успех глобальной экологической политики, позволивший вернуть границу в безопасные пределы.` },
+              tech: { q: `Почему в лабораториях при отборе проб атмосферных осадков измеряют pH, электропроводность и ионный состав?`, opts: [`Для контроля минерализации и выявления антропогенного подкисления осадков`, `Для определения возраста горных пород`, `Только для расчёта плотности льда`], ans: 0, exp: `Фоновые осадки слабокислые (~pH 5,6 из-за CO₂), а снижение pH ниже 5,0 указывает на кислотное загрязнение.` },
+              urb: { q: `Какую долю от всей воды гидросферы составляют ледники и постоянный снежный покров?`, opts: [`1,65% (24 000 тыс. км³)`, `94,2% (1 370 323 тыс. км³)`, `0,001% (14 тыс. км³)`], ans: 0, exp: `По табл. 8.1 ледники содержат 24 000 тыс. км³ воды (1,65% гидросферы), являясь крупнейшим резервуаром пресной воды.` },
+              agro: { q: `Как кислотные осадки воздействуют на почвенный поглощающий комплекс?`, opts: [`Вымывают полезные катионы Ca²⁺ и Mg²⁺ и повышают подвижность токсичного Al³⁺ и тяжёлых металлов`, `Делают почву щелочной`, `Удваивают запас гумуса`], ans: 0, exp: `Подкисление почвы вытесняет питательные катионы и мобилизует тяжёлые металлы, делая их доступными растениям.` },
+              hydro: { q: `Почему ледники и снежный покров называют «консерваторами» исторического химического состава атмосферы?`, opts: [`В слоях льда сохраняются пузырьки древнего воздуха и аэрозоли прошлых эпох`, `Лёд растворяет все газы за час`, `Во льду живут только морские уточки`], ans: 0, exp: `Ледовые керны позволяют реконструировать концентрации CO₂, CH₄ и аэрозолей за сотни тысяч лет.` }
+            }
+          }
+        ],
+        dilemma: {
+          title: `Бытовая техника и хладагенты`,
+          prompt: `Вы сдаёте на утилизацию старый неисправный холодильник из лаборатории/дома, содержащий старый тип хладагента и пеноизоляцию. Ваши действия?`,
+          opts: [
+            { text: `Вывезти на обычный пустырь или оставить у мусорных баков, чтобы забрали сборщики металлолома.`, eco: 0 },
+            { text: `Вызвать сертифицированную службу утилизации для герметичного извлечения хладагента и переработки.`, eco: 2 },
+            { text: `Разобрать самостоятельно на детали, выпустив газ из трубок в воздух.`, eco: 0 }
+          ],
+          bestExp: `Выброс старых хладагентов и вспенивателей разрушает озоновый слой и усиливает парниковый эффект (высокий GWP). Спецприёмка предотвращает утечку.`
+        }
+      },
+      {
+        id: 5,
+        title: `Нефтехимический кластер и зелёная химия`,
+        kicker: `Локация 06 · Технология и очистка`,
+        desc: `Современное химическое предприятие: слева факельная установка и газоочистка, в центре модуль каталитического синтеза, справа — биологические пруды доочистки.`,
+        sceneType: `chemplant`,
+        hotspots: [
+          {
+            x: 24, y: 24, obj: `Факельная установка и блок газоочистки`, sphere: `Атмосфера и выбросы`, block: `tox`,
+            byRole: {
+              chem: { q: `Какие соединения относят к особо опасным стойким органическим загрязнителям (СОЗ), способным образовываться при неполном сжигании хлорорганики?`, opts: [`Диоксины и хлорированные дибензофураны`, `Нитраты аммония`, `Обычные углеводы`], ans: 0, exp: `СОЗ (диоксины, фураны, ДДТ, ПХБ) чрезвычайно устойчивы, токсичны и способны к биоаккумуляции.` },
+              act: { q: `Как международные программы безопасного обращения с химическими веществами предотвращают аварии на заводах?`, opts: [`Через контроль всего жизненного цикла веществ, экоаудит и расширенную ответственность производителя`, `Через отмену всех стандартов качества`, `Через тайный сброс отходов в океан`], ans: 0, exp: `Подходы XXI века требуют контроля от синтеза до утилизации: экодизайн, химлизинг, предотвращение аварий.` },
+              tech: { q: `Каков ключевой принцип «зелёной химии», отличающий её от классических методов очистки уже возникших загрязнений?`, opts: [`Прекратить образование загрязнителей заранее, заменив технологии на изначально безопасные`, `Устанавливать более высокие трубы для рассеивания дыма`, `Разбавлять стоки чистой речной водой`], ans: 0, exp: `Экологическая химия изучает и очищает выбросы, а зелёная химия перепроектирует сам процесс так, чтобы отходы не возникали.` },
+              urb: { q: `Чем опасен для жителей города выброс летучих органических соединений (ЛОС) вблизи промзон?`, opts: [`ЛОС токсичны напрямую и участвуют в образовании приземного озона и смога`, `ЛОС моментально превращаются в чистый кислород`, `ЛОС влияют только на глубину рек`], ans: 0, exp: `По данным ВОЗ, миллионы случаев заболеваний связаны с загрязнением среды, включая ЛОС и аэрозоли.` },
+              agro: { q: `Как промышленные выбросы нефтехимии влияют на пригородные почвы?`, opts: [`Вызывают накопление углеводородов и ПАУ, снижая плодородие и активность почвенной биоты`, `Стимулируют рост плодовых деревьев`, `Превращают песок в чернозём`], ans: 0, exp: `Нефтепродукты нарушают водно-воздушный режим почвы и подавляют полезную микрофлору.` },
+              hydro: { q: `Почему при разливах нефти особую тревогу экологов вызывают ПАУ (полициклические ароматические углеводороды)?`, opts: [`Они канцерогенны, токсичны даже в следовых концентрациях (ppb) и плохо разлагаются`, `Они мгновенно испаряются без вреда`, `Они служат основным кормом для китов`], ans: 0, exp: `ПАУ контролируются хроматографией вплоть до миллиардных долей (ppb) из-за высокой токсичности.` }
+            }
+          },
+          {
+            x: 47, y: 54, obj: `Модуль зелёного каталитического синтеза`, sphere: `Химическая технология`, block: `tox`,
+            core: {
+              q: `Какое из перечисленных направлений относится к базовым принципам «зелёной химии»?`,
+              opts: [`Использование возобновляемого сырья, катализаторов и замена токсичных органических растворителей`, `Максимизация массы побочных отходов производства`, `Применение исключительно неразлагаемых пестицидов`],
+              ans: 0,
+              exp: `Основные направления зелёной химии (Википедия / лекция 18): новые пути синтеза, отказ от токсичных растворителей, возобновляемые реагенты и биотехнология.`
+            }
+          },
+          {
+            x: 74, y: 69, obj: `Биологические пруды доочистки стоков`, sphere: `Гидросфера и биота`, block: `hyd`,
+            byRole: {
+              chem: { q: `Какой процесс лежит в основе очистки биологических прудов от нефтяных углеводородов с помощью бактерий?`, opts: [`Биодеградация — разложение органики живыми организмами до более простых безопасных соединений`, `Биомагнификация — усиление токсичности по цепи`, `Физическое вымерзание`], ans: 0, exp: `Нефтеокисляющие бактерии и грибы трансформируют углеводороды в воду, CO₂ и безвредную биомассу.` },
+              act: { q: `В чём заключается «двойственная роль химии», проходящая сквозной нитью через весь курс?`, opts: [`Химия одновременно породила многие загрязнители XX века и даёт инструменты мониторинга и решения проблем`, `Химия занимается только созданием пластика`, `Природа не подчиняется законам химии`], ans: 0, exp: `Заключительный тезис курса: химия — и причина ряда вызовов, и главный ключ к устойчивому развитию.` },
+              tech: { q: `Какой суточный расход воды характерен для среднего крупного химического комбината?`, opts: [`1–2 млн м³ воды в сутки`, `100 литров в сутки`, `500 м³ в год`], ans: 0, exp: `Вода на химкомбинате нужна для растворов, охлаждения, промывки и транспортировки (1–2 млн м³/сут), поэтому важен замкнутый водооборот.` },
+              urb: { q: `Почему требования к качеству сточных вод отличаются от ГОСТов на природные и питьевые воды?`, opts: [`Сточные воды сбрасываются после очистки по нормативам предельно допустимых сбросов (ПДС) с учётом фоновой разбавляющей способности`, `Сточные воды разрешено пить без очистки`, `Для сточных вод нет никаких нормативов`], ans: 0, exp: `ГОСТ 27065-86 задаёт термины качества вод, а промышленные стоки проходят локальную очистку до норм ПДС.` },
+              agro: { q: `Какую роль играют редуценты (бактерии и грибы) в детритных цепях и очистных сооружениях?`, opts: [`Минерализуют органическое вещество, возвращая элементы в круговорот`, `Синтезируют первичную органику из солнечного света`, `Накапливают тяжёлые металлы, делая их радиоактивными`], ans: 0, exp: `Редуценты замыкают биологический круговорот, разлагая сложную органику в природной среде и биофильтрах.` },
+              hydro: { q: `Что показывает показатель БПК₅ при контроле воды на выходе с очистных прудов?`, opts: [`Биохимическое потребление кислорода за 5 суток — меру содержания легкоокисляемой органики`, `Концентрацию хлоридов кальция`, `Температуру замерзания воды`], ans: 0, exp: `Высокий БПК₅ означает перегрузку воды органикой и риск быстрого исчерпания растворённого кислорода.` }
+            }
+          }
+        ],
+        dilemma: {
+          title: `Бытовая химия и средства ухода за кожей`,
+          prompt: `Вы выбираете скраб и гель для душа в магазине. На полке стоит популярный скраб с надписью «отшелушивающие микрогранулы (Polyethylene)» и средство с молотой косточкой/солью в многоразовой таре. Что купите?`,
+          opts: [
+            { text: `Скраб с полиэтиленовыми микрогранулами — он яркий и привычно пенится.`, eco: 0 },
+            { text: `Средство с природным абразивом (соль/косточка) и последующей заправкой в рефил-станциях.`, eco: 2 },
+            { text: `Куплю два маленьких дорожных тюбика с микрогранулами вместо одного большого.`, eco: 0 }
+          ],
+          bestExp: `Полиэтиленовые микрогранулы в косметике и скрабах — это первичный микропластик, который проходит сквозь очистные сооружения и попадает в реки и океаны (до 80 т/год только из гигиенических средств в исследованных регионах).`
+        }
+      },
+      {
+        id: 6,
+        title: `Побережье океана и пластисфера`,
+        kicker: `Локация 07 · Морское природопользование`,
+        desc: `Прибрежная полоса океана: морской ветер несёт брызги, в полосе прибоя дрейфуют полимеры, а на песке среди гальки заметны пластиковые гранулы и отходы.`,
+        sceneType: `coast`,
+        hotspots: [
+          {
+            x: 78, y: 21, obj: `Морской бриз и перенос микроволокон`, sphere: `Атмосфера над океаном`, block: `atm`,
+            byRole: {
+              chem: { q: `Какой главный (№1) источник поступления микропластика в водную среду выявило Агентство по охране окружающей среды Норвегии?`, opts: [`Истирание автомобильных шин на дорогах`, `Только рыболовные сети`, `Исключительно пластиковые трубочки`], ans: 0, exp: `Исследование показало: источник №1 — микрочастицы автомобильных шин (смыв и перенос воздухом), №2 — судовая краска.` },
+              act: { q: `Сколько пластиковых микроволокон ежегодно попадает в океаны при стирке синтетической одежды (флис, полиэстер) по оценкам Eunomia?`, opts: [`До 190 000 тонн в год`, `Менее 5 тонн в год`, `Ни одного килограмма`], ans: 0, exp: `Обычные фильтры стиральных машин не улавливают крошечные волокна полиэстера, и до 190 тыс. т/год уходит в стоки.` },
+              tech: { q: `Какую долю мирового производства пластика (~270 млн т/год) используют крайне кратковременно — в качестве тары и упаковки?`, opts: [`Около 40% всего пластика`, `Около 2%`, `Около 95%`], ans: 0, exp: `По данным журнала Science, 40% из 270 млн т пластика служит одноразовой упаковкой, быстро превращаясь в отходы.` },
+              urb: { q: `Как в мире оценивается ежеминутное потребление одноразовых пластиковых пакетов?`, opts: [`Около 1 миллиона пакетов каждую минуту (60 млн т полиэтилена в год)`, `1000 пакетов в сутки`, `100 пакетов в год`], ans: 0, exp: `Высокое потребление дешёвого полиэтилена привело к тому, что пластик составляет ~10% всего мусора планеты.` },
+              agro: { q: `Какой предмет повседневной гигиены, армированный полиэфирным пластиком, выделяет до десятков тонн микропластика при попадании в среду?`, opts: [`Влажные одноразовые салфетки`, `Бумажные салфетки из целлюлозы`, `Хлопковые полотенца`], ans: 0, exp: `Влажные салфетки часто содержат неразлагаемые полиэфирные волокна, распадающиеся в среде на микропластик.` },
+              hydro: { q: `Какой размерный диапазон частиц принято относить к категории «микропластика»?`, opts: [`От 1 нанометра до 5 миллиметров`, `От 5 сантиметров до 1 метра`, `Только молекулы воды`], ans: 0, exp: `Частицы от 1 нм до 5 мм делятся на первичный микропластик (гранулы) и вторичный (фрагментация макропластика).` }
+            }
+          },
+          {
+            x: 35, y: 61, obj: `Полоса прибоя и толща морской воды`, sphere: `Гидросфера (океан)`, block: `hyd`,
+            core: {
+              q: `Почему токсичность микропластика в морской воде возрастает тем сильнее, чем дольше частица плавает в океане?`,
+              opts: [`Поверхность пластика активно адсорбирует из воды стойкие органические загрязнители (СОЗ) в высоких концентрациях`, `Пластик синтезирует кислород в толще воды`, `Соль превращает полиэтилен в витамины`],
+              ans: 0,
+              exp: `На частицах пластика в море концентрируются СОЗ (на порядки выше фона воды), превращая их в токсичные микроносители для морской фауны.`
+            }
+          },
+          {
+            x: 62, y: 78, obj: `Песчаный берег, гранулы и колонии обрастателей`, sphere: `Литосфера и биота`, block: `bio`,
+            byRole: {
+              chem: { q: `Что учёные называют термином «пластисфера» на поверхности морского мусора?`, opts: [`Сформировавшийся на плавающем пластике устойчивый биоценоз организмов-обрастателей`, `Слой нефтяной плёнки на глубине 10 км`, `Атмосферный слой над свалками`], ans: 0, exp: `На пластике поселяются водоросли, мшанки, моллюски и рачки Lepas, переносящиеся течениями и вызывающие биоинвазии.` },
+              act: { q: `Какая доля пляжей Великобритании, согласно исследованиям, оказалась загрязнена исходными промышленными пластиковыми гранулами?`, opts: [`Почти три четверти пляжей`, `Менее 1%`, `Ни одного пляжа`], ans: 0, exp: `Потери гранул при производстве и транспортировке стали острой проблемой береговых зон.` },
+              tech: { q: `Какую меру контроля на этапе производства и логистики авторы статьи (Масленников и др.) называют одной из важнейших?`, opts: [`Жёсткий контроль потерь исходных пластиковых гранул при транспортировке и литье`, `Увеличение выпуска одноразовых пакетов`, `Отказ от маркировки полимеров`], ans: 0, exp: `Предотвращение утечек гранул-пеллет и возврат упаковки производителю резко снижают береговое загрязнение.` },
+              urb: { q: `Сколько тонн пластика ежегодно поступает в Мировой океан с суши и береговых территорий?`, opts: [`Около 8 миллионов тонн в год`, `Около 500 тонн в год`, `Около 200 миллиардов тонн в год`], ans: 0, exp: `Ежегодный поток в океан оценивается в ~8 млн т, причём в рекреационных прибрежных зонах полимеры доминируют в мусоре.` },
+              agro: { q: `Чем опасен перенос заносных видов на плавающем пластике для прибрежных и местных экосистем?`, opts: [`Биологические инвазии способны вытеснять местные виды и разрушать биоразнообразие`, `Они мгновенно очищают пляжи от песка`, `Они снижают солёность океана до нуля`], ans: 0, exp: `Подобно балластным водам, пластиковый «плот» переносит агрессивных вселенцев через океанские барьеры.` },
+              hydro: { q: `Какие организмы обычно первыми заселяют гладкую поверхность плавающего пластика, создавая основу для «пластисферы»?`, opts: [`Морские уточки Lepas (ракообразные)`, `Крупные киты`, `Глубоководные кальмары`], ans: 0, exp: `Усоногие рачки Lepas первыми закрепляются на полимере, облегчая оседание водорослей, червей и моллюсков.` }
+            }
+          }
+        ],
+        dilemma: {
+          title: `Гардероб и уход за одеждой`,
+          prompt: `Вам нужна тёплая толстовка для осенних полевых выездов, и вы планируете регулярно её стирать. Какой выбор и режим ухода разумнее?`,
+          opts: [
+            { text: `Купить дешёвый тонкий флис, стирать отдельно на высоких оборотах каждый раз после носки.`, eco: 0 },
+            { text: `Выбрать плотный натуральный хлопок/шерсть или качественную вещь, стирать реже при полной загрузке и с фильтром волокон.`, eco: 2 },
+            { text: `Взять яркий полиэстер и всегда использовать деликатную стирку с максимумом воды.`, eco: 1 }
+          ],
+          bestExp: `Стирка флиса и полиэстера высвобождает сотни тысяч тонн невидимых пластиковых микроволокон в год. Натуральные плотные ткани и редкая бережная стирка снижают этот поток.`
+        }
+      },
+      {
+        id: 7,
+        title: `Коралловый риф и трофическая цепь`,
+        kicker: `Локация 08 · Морские экосистемы`,
+        desc: `Подводный мир кораллового рифа: сверху проникают солнечные лучи сквозь фотический слой с планктоном, среди рыб и моллюсков виден риф и донный осадок.`,
+        sceneType: `reef`,
+        hotspots: [
+          {
+            x: 48, y: 18, obj: `Верхний фотический слой и планктон`, sphere: `Биосфера океана`, block: `bio`,
+            byRole: {
+              chem: { q: `Какой закон передачи энергии по пищевой цепи сформулировал Р. Линдеман (ограничивающий длину цепи до 4–5 звеньев)?`, opts: [`Правило 10%: на следующий трофический уровень переходит лишь ~10% энергии`, `Правило 100%: вся энергия сохраняется без потерь`, `Правило 0,01%`], ans: 0, exp: `Около 90% энергии теряется на дыхание и тепло на каждом уровне, что ограничивает число трофических уровней.` },
+              act: { q: `Какую критику вызвала схема огромных плавучих фильтрующих барьеров для очистки поверхности океана?`, opts: [`Масштабная механическая фильтрация может случайно удалять поверхностный планктон`, `Барьеры не способны плавать на воде`, `Планктон живёт только в пустынях`], ans: 0, exp: `Доктор Уайт отметил (статья Масленникова), что грубая фильтрация поверхности несёт риск для планктона — основы морской жизни.` },
+              tech: { q: `Что такое HNLC-зоны Мирового океана (лекция 10)?`, opts: [`Акватории с высоким содержанием нитратов/фосфатов, но низким хлорофиллом, лимитированные микроэлементом (обычно Fe)`, `Зоны без воды`, `Пресные озёра с избытком нефти`], ans: 0, exp: `В HNLC-зонах (High-Nutrient, Low-Chlorophyll) по закону минимума Либиха рост фитопланктона сдерживает нехватка железа.` },
+              urb: { q: `Какая доля первичной продукции (GPP или NPP) фактически доступна организмам-консументам в экосистеме?`, opts: [`NPP — чистая первичная продукция (за вычетом трат продуцентов на дыхание)`, `Только энергия вулканов`, `Все 100% солнечной энергии`], ans: 0, exp: `NPP = GPP − R (дыхание продуцентов); именно чистая продукция образует биомассу, доступную травоядным.` },
+              agro: { q: `В чём отличие пастбищной пищевой цепи от детритной в водных и наземных экосистемах?`, opts: [`Пастбищная начинается с живых продуцентов, а детритная — с отмершего органического вещества`, `Детритная начинается с хищников высшего порядка`, `Между ними нет никакой разницы`], ans: 0, exp: `Обе цепи переплетаются в пищевую сеть, повышая резистентность и устойчивость экосистемы.` },
+              hydro: { q: `Какое последствие для планктона и устриц на стадии гаметогенеза выявили исследования воздействия микропластика?`, opts: [`Снижение плодовитости и ухудшение качества потомства`, `Рост размеров устриц в 5 раз`, `Устойчивость к любым вирусам`], ans: 0, exp: `Микропластик и вымываемые из него добавки нарушают репродуктивную функцию двустворчатых моллюсков.` }
+            }
+          },
+          {
+            x: 70, y: 52, obj: `Рыбы и двустворчатые моллюски`, sphere: `Гидробионты и цепи питания`, block: `hyd`,
+            core: {
+              q: `Какое количество частиц микропластика по оценкам учёных Гентского университета может проглатывать за год человек, регулярно употребляющий морепродукты?`,
+              opts: [`До 11 000 мельчайших частиц в год`, `Около 2 частиц за всю жизнь`, `Более 100 килограммов в месяц`],
+              ans: 0,
+              exp: `Исследования (Бельгия, США, Индонезия) показали накопление пластика и текстильных волокон в рыбах и устрицах; любители морепродуктов получают до ~11 тыс. частиц/год.`
+            }
+          },
+          {
+            x: 24, y: 76, obj: `Известковый риф и глубоководный осадок`, sphere: `Литосфера и дно океана`, block: `lit`,
+            byRole: {
+              chem: { q: `Почему закисление океана угрожает кораллам и раковинным моллюскам?`, opts: [`Их скелет из карбоната кальция (CaCO₃) растворяется при снижении насыщенности воды карбонат-ионами`, `CaCO₃ превращается в чистый полиэтилен`, `Кораллы погибают от избытка кислорода`], ans: 0, exp: `Снижение pH сдвигает карбонатное равновесие, затрудняя кальцификацию и разрушая уже построенные раковины.` },
+              act: { q: `Какие данные по морским птицам (глупышам и буревестникам) подтверждают масштаб заглатывания пластика?`, opts: [`Пластик обнаружен в желудках ~95% глупышей и до 100% изученных буревестников к 2013 г.`, `Птицы никогда не путают пластик с пищей`, `Заглатывают только 1–2% рыб в реках`], ans: 0, exp: `Исследования Я. ван Франекера и Дж. Лаверс (и Дебби Лич по камбалам Темзы: 7 из 10) доказали глобальность проблемы.` },
+              tech: { q: `На какие два безопасных мономера японская бактерия Ideonella sakaiensis 201-F6 способна расщеплять ПЭТ-пластик?`, opts: [`Терефталевую кислоту и этиленгликоль`, `Диоксин и метан`, `Серную кислоту и хлор`], ans: 0, exp: `Открытие Ideonella sakaiensis дало перспективу биологической переработки полиэтилентерефталата.` },
+              urb: { q: `Что обнаружено на дне Средиземного моря на глубине 2–3 км вследствие затопления макропластика?`, opts: [`Участки с 1,5-метровым слоем слежавшихся пластиковых бутылок`, `Полное отсутствие пластика глубже 10 метров`, `Пластик мгновенно растворяется на глубине`], ans: 0, exp: `Наполненные водой бутылки опускаются на дно; в глубоководных отложениях концентрация микропластика часто выше поверхностной.` },
+              agro: { q: `Как связано захоронение карбонатов на дне океана с длительным геологическим циклом углерода?`, opts: [`Известняки выводят углерод из активного оборота на миллионы лет, создавая неполную замкнутость цикла`, `Известняки за день испаряются обратно`, `Карбонаты никак не участвуют в цикле углерода`], ans: 0, exp: `Неполная замкнутость циклов (лекция 12) формирует осадочные породы (известняки, фосфориты, горючие ископаемые).` },
+              hydro: { q: `Какую перспективную биологическую альтернативу механической фильтрации прибрежных вод предлагают авторы статьи о микропластике?`, opts: [`Санитарную аквакультуру — использование фильтрующей способности двустворчатых моллюсков (с их последующей утилизацией)`, `Выпуск хищных акул в устья рек`, `Засыпку рифов песком`], ans: 0, exp: `Двустворчатые моллюски отфильтровывают мелкие частицы из воды, но требуют продуманной утилизации собранной биомассы.` }
+            }
+          }
+        ],
+        dilemma: {
+          title: `Пляжный отдых и пикник у воды`,
+          prompt: `Вы организуете выезд группы на берег моря/озера. Друзья предлагают взять одноразовую посуду, трубочки для коктейлей и влажные салфетки «чтобы не мыть руки и тарелки». Ваша позиция?`,
+          opts: [
+            { text: `Согласиться — так проще всего, потом всё соберём в тонкий пакет и оставим у переполненной урны.`, eco: 0 },
+            { text: `Взять лёгкую многоразовую посуду, пить без пластиковых трубочек и использовать воду с мылом/текстильное полотенце.`, eco: 2 },
+            { text: `Отказаться только от трубочек, но оставить одноразовые тарелки и влажные салфетки.`, eco: 1 }
+          ],
+          bestExp: `Лёгкий пластик из переполненных урн сдувается ветром в воду, а влажные салфетки выделяют полиэфирные микроволокна. Многоразовый набор полностью решает проблему.`
+        }
+      },
+      {
+        id: 8,
+        title: `Почвенный разрез и лесной массив`,
+        kicker: `Локация 09 · Педосфера и гидрохимия`,
+        desc: `Обнажение почвы и коренных пород на крутом берегу лесной реки: сверху полог леса, в центре чёткий профиль горизонтов A, B, C, снизу выход грунтовых вод на известняке.`,
+        sceneType: `soilprofile`,
+        hotspots: [
+          {
+            x: 50, y: 21, obj: `Листва лесного полога и опад`, sphere: `Биосфера суши`, block: `bio`,
+            byRole: {
+              chem: { q: `Какие шесть макробиогенов образуют основу органического вещества живых организмов (лекция 10)?`, opts: [`C, H, O, N, P, S`, `Fe, Pb, Hg, Cd, As, Zn`, `He, Ne, Ar, Kr, Xe, Rn`], ans: 0, exp: `Углерод, водород, кислород, азот, фосфор и сера — главные макробиогенные элементы биосферы.` },
+              act: { q: `Как называется способность экосистемы сохранять свою структуру при внешнем воздействии и способность восстанавливаться после нарушения?`, opts: [`Резистентность (сопротивление) и резильентность (восстановление)`, `Диссимиляция и осмос`, `Кальцификация и сублимация`], ans: 0, exp: `В лекции 3 выделяются два типа устойчивости экосистем: резистентная и упругая (резильентность).` },
+              tech: { q: `Какой промышленный процесс начала XX века удвоил поток доступного азота в биосфере (превысив планетарную границу)?`, opts: [`Процесс Габера — Боша (синтез аммиака из N₂ и H₂)`, `Электролиз морской воды`, `Флотация апатита`], ans: 0, exp: `Промышленный синтез аммиака радикально ускорил круговорот азота, обеспечив урожайность, но вызвав эвтрофикацию.` },
+              urb: { q: `Какие два типа химических сигналов в химической экологии действуют между особями разных видов (в отличие от феромонов)?`, opts: [`Алломоны (выгодны отправителю) и кайромоны (выгодны получателю)`, `Изотопы и кларки`, `Катионы и анионы`], ans: 0, exp: `Феромоны работают внутри одного вида; алломоны защищают отправителя (фитонциды), кайромоны привлекают хищника/паразита.` },
+              agro: { q: `Как формулируется закон толерантности В. Шелфорда по отношению к любому экологическому фактору?`, opts: [`Лимитирующим может быть как недостаток, так и избыток фактора за пределами зоны выносливости`, `Только минимальный фактор влияет на организм`, `Все организмы одинаково эврибионтны`], ans: 0, exp: `Закон Либиха говорит о минимуме, а закон Шелфорда дополняет его: избыток (например, передозировка микроэлемента) так же губителен, как и дефицит.` },
+              hydro: { q: `Какую долю общей биомассы Земли на суше и в лесах составляют растения по сравнению с водой в их тканях?`, opts: [`Живые организмы в среднем на 80% состоят из биологической воды`, `Живые организмы содержат не более 5% воды`, `Вода присутствует только в животных`], ans: 0, exp: `Без воды невозможны ассимиляция, диффузия, осмос и обмен веществ; её средняя доля в биоте — 80%.` }
+            }
+          },
+          {
+            x: 33, y: 60, obj: `Гумусовый горизонт A и горизонт B`, sphere: `Педосфера`, block: `lit`,
+            core: {
+              q: `Как величина pH почвенного раствора влияет на подвижность и биодоступность большинства тяжёлых металлов (Pb, Cd, Zn)?`,
+              opts: [`При снижении pH (подкислении) подвижность и доступность тяжёлых металлов резко возрастают`, `При снижении pH металлы полностью улетучиваются в космос`, `pH почвы никак не связан с миграцией металлов`],
+              ans: 0,
+              exp: `В кислой среде металлы переходят из нерастворимых гидроксидов и связанного состояния в подвижные катионы, легко поглощаемые корнями растений.`
+            }
+          },
+          {
+            x: 78, y: 74, obj: `Выход грунтовых вод на известняке`, sphere: `Подземная и речная гидросфера`, block: `hyd`,
+            byRole: {
+              chem: { q: `Какая классификация поверхностных природных вод наиболее часто применяется в отечественной гидрохимии (сочетает преобладающие ионы и их соотношения)?`, opts: [`Классификация О. А. Алекина`, `Классификация М. Г. Валяшко (только для рассолов)`, `Ряд Гольдшмидта`], ans: 0, exp: `Классификация Алекина делит воды на гидрокарбонатные, сульфатные и хлоридные классы и группы по Ca²⁺, Mg²⁺, Na⁺.` },
+              act: { q: `Почему цикл фосфора в природе протекает значительно медленнее циклов углерода и азота («фосфорный кризис»)?`, opts: [`У фосфора практически нет газообразной фазы в атмосфере, его резервуар — горные породы (апатиты)`, `Фосфор не нужен живым организмам`, `Фосфор быстрее всех улетучивается в стратосферу`], ans: 0, exp: `Фосфор мигрирует в основном с водой и осадками, захораниваясь на дне морей, а запасы минерала апатита ограничены.` },
+              tech: { q: `Чем временная (карбонатная) жёсткость воды отличается от постоянной (некарбонатной) и как она устраняется?`, opts: [`Временная обусловлена гидрокарбонатами Ca и Mg и устраняется кипячением`, `Временная вызвана хлоридами и не устраняется кипячением`, `Жёсткость воды зависит только от нитратов`], ans: 0, exp: `При кипячении гидрокарбонаты переходят в нерастворимый осадок CaCO₃; постоянная жёсткость (сульфаты, хлориды) требует реагентов или ионного обмена.` },
+              urb: { q: `Каков предельно допустимый уровень общей жёсткости для питьевой воды по отечественным стандартам (лекция 12)?`, opts: [`Не более 7,0 ммоль/л`, `Не более 100 ммоль/л`, `Ровно 0,0 ммоль/л`], ans: 0, exp: `По нормам питьевого водоснабжения жёсткость ≤ 7,0 ммоль/л, минерализация ≤ 1 г/л, pH 6,5–9,5.` },
+              agro: { q: `Кто сформулировал пять фундаментальных факторов почвообразования (климат, порода, рельеф, организмы, время)?`, opts: [`В. В. Докучаев`, `В. И. Вернадский`, `А. Тенсли`], ans: 0, exp: `Основатель научного почвоведения В. В. Докучаев определил почву как самостоятельное биокосное тело, формируемое 5 факторами.` },
+              hydro: { q: `Как изменяется химический состав артезианских вод с глубиной (вертикальная гидрохимическая зональность)?`, opts: [`От пресных гидрокарбонатных в верхней зоне до высокоминерализованных хлоридных в глубоких частях бассейна`, `От солёных на поверхности к дистиллированным на глубине`, `Артезианские воды всегда пресные`], ans: 0, exp: `По мере замедления водообмена с глубиной растёт минерализация и происходит смена ионного состава от HCO₃⁻ к SO₄²⁻ и Cl⁻.` }
+            }
+          }
+        ],
+        dilemma: {
+          title: `Использование фосфатной бытовой химии и отходы`,
+          prompt: `Вы покупаете стиральный порошок/таблетки для посудомоечной машины и одновременно разбираете ящик со старыми батарейками. Как поступите?`,
+          opts: [
+            { text: `Выберу самый дешёвый порошок с фосфатами, а батарейки выброшу в обычный мусорный бак.`, eco: 0 },
+            { text: `Куплю бесфосфатное средство (с цеолитами/энзимами), а батарейки отнесу в контейнер приёма опасных отходов.`, eco: 2 },
+            { text: `Батарейки отложу в коробку дома, но порошок возьму с высоким содержанием фосфатов.`, eco: 1 }
+          ],
+          bestExp: `Отказ от фосфатных моющих средств снижает эвтрофикацию рек и озёр, а сдача батареек предотвращает утечку тяжёлых металлов (Cd, Ni, Zn, Mn) в почвы и грунтовые воды.`
+        }
+      },
+      {
+        id: 9,
+        title: `Планетарные границы и эко-кампус будущего`,
+        kicker: `Локация 10 · Устойчивое развитие`,
+        desc: `Финальная станция маршрута: современный экологический кампус с ветрогенераторами под чистым небом, зелёным садом раздельного сбора и чистым городским каналом.`,
+        sceneType: `ecocampus`,
+        hotspots: [
+          {
+            x: 25, y: 22, obj: `Небо и ветрогенераторы кампуса`, sphere: `Атмосфера и климат`, block: `atm`,
+            byRole: {
+              chem: { q: `Какие границы в модели Й. Рокстрёма (2009) уже превышены на современном этапе (лекция 18)?`, opts: [`Изменение климата, целостность биосферы, циклы N и P, землепользование и новые вещества`, `Только скорость вращения Земли`, `Ни одна из 9 границ ещё не достигнута`], ans: 0, exp: `Пять границ уже вышли за безопасный предел, а пресная вода, закисление океана и озон находятся в зоне особого внимания.` },
+              act: { q: `Какова главная цель глобальной кампании ООН «Чистое море» (запущена на Всемирном саммите океанов в 2017 г.)?`, opts: [`Ликвидация морского мусора за счёт отказа от избыточной упаковки и смены потребительских привычек`, `Запрет любого судоходства`, `Сжигание всего пластика на пляжах`], ans: 0, exp: `Кампания призывает государства и граждан отказаться от одноразового пластика, ввести налоги на пакеты и развивать рециклинг.` },
+              tech: { q: `В чём суть концепции устойчивого развития согласно классическому докладу Брундтланд?`, opts: [`Развитие, удовлетворяющее потребности настоящего без ущерба для способности будущих поколений удовлетворять свои потребности`, `Полная остановка любой промышленности и науки`, `Максимальный рост добычи угля и нефти`], ans: 0, exp: `Устойчивое развитие объединяет экономическую эффективность, социальную справедливость и экологическую безопасность.` },
+              urb: { q: `Какой принцип переработки в розничной торговле предлагают специалисты для снижения объёма пластиковой тары?`, opts: [`Обустройство пунктов возврата многооборотной упаковки производителям рядом с пунктами рециклинга`, `Запрет на стеклянные и металлические банки`, `Увеличение слоя пенополистирола в доставке`], ans: 0, exp: `Возврат тары и многооборотные контейнеры замыкают цикл материалов и снимают нагрузку со свалок.` },
+              agro: { q: `Что подразумевает «экологизация экономики» и агроландшафтов для стабилизации биосферы?`, opts: [`Внедрение ресурсосбережения, биологической защиты, сохранения биоразнообразия и эколого-хозяйственного баланса`, `Распашку всех заповедников под монокультуру`, `Отказ от мониторинга почв`], ans: 0, exp: `Биологизация сельского хозяйства и поддержание природного каркаса стабилизируют биогеохимические потоки.` },
+              hydro: { q: `Какой ключевой параметр определяет «целостность биосферы» в концепции планетарных границ?`, opts: [`Темпы потери биоразнообразия и разрушение природных экосистем`, `Только глубина Марианской впадины`, `Солёность Мёртвого моря`], ans: 0, exp: `Химическое загрязнение, эвтрофикация и разрушение биотопов сделали потерю биоразнообразия одной из острейших проблем.` }
+            }
+          },
+          {
+            x: 69, y: 72, obj: `Чистый городской канал и биоплато`, sphere: `Гидросфера и ГОСТ`, block: `hyd`,
+            core: {
+              q: `Каким требованиям по ГОСТ и нормам питьевого водоснабжения должна отвечать безопасная питьевая вода?`,
+              opts: [`Минерализация ≤ 1 г/л, жёсткость ≤ 7,0 ммоль/л, pH 6,5–9,5, нитраты ≤ 45–50 мг/л, коли-индекс ≤ 3`, `Минерализация ≥ 35 г/л, pH 2,0–3,0, нитраты до 500 мг/л`, `Только отсутствие видимого осадка на дне`],
+              ans: 0,
+              exp: `Органолептические (нет запаха, вкуса, цвета), химические (минерализация ≤ 1 г/л, жёсткость ≤ 7, pH 6,5–9,5, NO₃⁻ ≤ 45–50) и бактериологические (коли-индекс ≤ 3, коли-титр ≥ 300) нормы заданы в лекции 12.`
+            }
+          },
+          {
+            x: 48, y: 54, obj: `Эко-кампус и павильон раздельного сбора`, sphere: `Экосоциосистема`, block: `tox`,
+            byRole: {
+              chem: { q: `Какие два ключевых показателя безопасности воды в лаборатории и ГОСТ 27065-86 контролируют бактериологическую чистоту?`, opts: [`Коли-индекс (не более 3) и коли-титр (не менее 300)`, `Кларк и коэффициент Гольдшмидта`, `Индекс GWP и цикл Чепмена`], ans: 0, exp: `Коли-индекс и коли-титр отражают наличие индикаторной кишечной микрофлоры и санитарную надёжность водоподготовки.` },
+              act: { q: `От каких одноразовых изделий в первую очередь призывают отказаться на уровне личного поведения для защиты гидросферы?`, opts: [`Одноразовая посуда, пластиковые пакеты, вода в ПЭТ-бутылках, соломинки, подгузники и салфетки из ПВХ`, `Тканевые сумки и стеклянные термосы`, `Бумажные книги и тетради`], ans: 0, exp: `Изменение повседневных привычек («психологии комфорта любой ценой») снижает долю одноразового пластика в мусоре.` },
+              tech: { q: `Какой подход объединяет 12 принципов П. Анастаса и Дж. Уорнера в химической промышленности?`, opts: [`Методологическая программа «Зелёной химии» — системное проектирование безопасных процессов`, `Запрет всех химических реакций`, `Использование исключительно хлорированных растворителей`], ans: 0, exp: `Как отмечено в заключении курса (лекция 18), 12 принципов зелёной химии делают науку главным инструментом решения экологических проблем.` },
+              urb: { q: `Какая наука изучает взаимодействия на самом верхнем уровне — на уровне биосферы как единой оболочки Земли?`, opts: [`Глобальная экология (в тесной связке с химией окружающей среды)`, `Только аутэкология отдельной особи`, `Литография`], ans: 0, exp: `Химия окружающей среды пересекается с синэкологией и глобальной экологией (лекция 2).` },
+              agro: { q: `Что такое «мониторинг окружающей среды» в системе задач курса (лекция 1)?`, opts: [`Система долгосрочных наблюдений, оценки и прогноза состояния природной среды относительно фоновых уровней`, `Однократный визуальный осмотр без записей`, `Рекламная кампания производителя удобрений`], ans: 0, exp: `Без сравнения с естественным фоновым составом невозможно достоверно оценить степень антропогенного изменения.` },
+              hydro: { q: `Почему в итоговых рекомендациях исследователей ставится вопрос о включении микропластика в обязательный государственный мониторинг вод?`, opts: [`Его повсеместное накопление в рыбе и воде угрожает биосфере и здоровью человека, но пока не всегда контролируется нормативами`, `Микропластик повышает прозрачность океана`, `Он встречается только в питьевых фонтанчиках`], ans: 0, exp: `Отзыв партии трески из-за микропластика (случай Trident Seafood) показал необходимость регулярного госмониторинга.` }
+            }
+          }
+        ],
+        dilemma: {
+          title: `Академический проект и осознанное потребление`,
+          prompt: `Ваш кампус организует научную конференцию на 200 студентов. Вы отвечаете за формат раздаточных материалов и кофе-брейков. Что вы организуете?`,
+          opts: [
+            { text: `Распечатать цветные буклеты на глянцевой ламинированной бумаге и закупить кофе в стаканчиках с пластиковыми крышками.`, eco: 0 },
+            { text: `Сделать QR-программу, арендовать многоразовые кружки/кулеры с водой и организовать раздельный сбор фракций.`, eco: 2 },
+            { text: `Убрать буклеты в электронный вид, но кофе-брейк оставить полностью на одноразовой посуде.`, eco: 1 }
+          ],
+          bestExp: `Системный эко-дизайн мероприятий убирает одноразовый пластик и избыточную полиграфию, формируя норму осознанного потребления в академическом сообществе.`
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT (with Gemini Notebook API Shim)
+    // =========================================================================
+    let appState = {
+      fio: ``,
+      group: ``,
+      roleId: ``,
+      started: false,
+      completed: false,
+      currentLoc: 0,
+      answers: {},   // key: "loc_hs" -> selectedOptionIndex
+      dilemmas: {}   // key: "loc" -> selectedOptionIndex
+    };
+
+    let activeModal = null; // { type: 'hotspot' | 'dilemma', locIdx, hsIdx, selectedIdx }
+    let activeReviewTab = `q`;
+
+    function getRoleObj(roleId) {
+      return ROLES.find(r => r.id === roleId) || ROLES[0];
+    }
+
+    function getHotspotQuestion(locIdx, hsIdx) {
+      const hs = LOCATIONS[locIdx].hotspots[hsIdx];
+      if (hs.byRole && hs.byRole[appState.roleId]) {
+        return { ...hs.byRole[appState.roleId], isRoleSpecific: true };
+      }
+      if (hs.core) {
+        return { ...hs.core, isRoleSpecific: false };
+      }
+      return { q: `Вопрос не найден`, opts: [`—`], ans: 0, exp: ``, isRoleSpecific: false };
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Graceful fallback if outside host
+        }
+      }
+    }
+
+    async function initApp() {
+      renderRoleGrid();
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = { ...appState, ...saved };
+          }
+        } catch (e) {}
+      }
+      restoreUI();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    function restoreUI() {
+      const fioInput = document.getElementById(`input-fio`);
+      const groupInput = document.getElementById(`input-group`);
+      if (fioInput) fioInput.value = appState.fio || ``;
+      if (groupInput) groupInput.value = appState.group || ``;
+      updateRoleCardsSelection();
+      updateHeaderPills();
+
+      const viewSetup = document.getElementById(`view-setup`);
+      const viewGame = document.getElementById(`view-game`);
+      const viewResults = document.getElementById(`view-results`);
+      const routeStrip = document.getElementById(`route-strip`);
+
+      if (!viewSetup || !viewGame || !viewResults || !routeStrip) return;
+
+      if (appState.completed) {
+        viewSetup.classList.add(`hidden`);
+        viewGame.classList.add(`hidden`);
+        viewResults.classList.remove(`hidden`);
+        routeStrip.classList.remove(`hidden`);
+        renderRouteStrip();
+        renderResults();
+      } else if (appState.started) {
+        viewSetup.classList.add(`hidden`);
+        viewResults.classList.add(`hidden`);
+        viewGame.classList.remove(`hidden`);
+        routeStrip.classList.remove(`hidden`);
+        renderCurrentLocation();
+      } else {
+        viewSetup.classList.remove(`hidden`);
+        viewGame.classList.add(`hidden`);
+        viewResults.classList.add(`hidden`);
+        routeStrip.classList.add(`hidden`);
+      }
+    }
+
+    // =========================================================================
+    // 4. SETUP & ROLE SELECTION
+    // =========================================================================
+    function renderRoleGrid() {
+      const grid = document.getElementById(`role-grid`);
+      if (!grid) return;
+      grid.innerHTML = ROLES.map(r => `
+        <button type="button" class="role-card" data-role="${r.id}" onclick="selectRole('${r.id}')">
+          <div class="role-head">
+            <span class="role-title">${r.name}</span>
+            <span class="role-focus">${r.focus}</span>
+          </div>
+          <p class="role-desc">${r.desc}</p>
+        </button>
+      `).join(``);
+    }
+
+    function selectRole(roleId) {
+      appState.roleId = roleId;
+      updateRoleCardsSelection();
+      const err = document.getElementById(`setup-error`);
+      if (err) err.textContent = ``;
+    }
+
+    function updateRoleCardsSelection() {
+      const cards = document.querySelectorAll(`.role-card`);
+      cards.forEach(c => {
+        if (c.getAttribute(`data-role`) === appState.roleId) {
+          c.classList.add(`is-selected`);
+        } else {
+          c.classList.remove(`is-selected`);
+        }
+      });
+    }
+
+    function updateHeaderPills() {
+      const pillStudent = document.getElementById(`pill-student`);
+      const pillRole = document.getElementById(`pill-role`);
+      if (pillStudent) {
+        pillStudent.textContent = appState.fio && appState.group
+          ? `${appState.fio} · ${appState.group}`
+          : `Участник не указан`;
+      }
+      if (pillRole) {
+        if (appState.roleId) {
+          pillRole.textContent = getRoleObj(appState.roleId).name;
+          pillRole.classList.remove(`hidden`);
+        } else {
+          pillRole.classList.add(`hidden`);
+        }
+      }
+    }
+
+    function startExpedition() {
+      const fioEl = document.getElementById(`input-fio`);
+      const groupEl = document.getElementById(`input-group`);
+      const errEl = document.getElementById(`setup-error`);
+      if (!fioEl || !groupEl || !errEl) return;
+
+      const fio = fioEl.value.trim();
+      const group = groupEl.value.trim();
+      fioEl.classList.remove(`is-error`);
+      groupEl.classList.remove(`is-error`);
+
+      if (fio.length < 3) {
+        fioEl.classList.add(`is-error`);
+        errEl.textContent = `Укажите ваши фамилию, имя и отчество (не менее 3 символов).`;
+        fioEl.focus();
+        return;
+      }
+      if (group.length < 2) {
+        groupEl.classList.add(`is-error`);
+        errEl.textContent = `Укажите учебную группу (например, ХИМ-401).`;
+        groupEl.focus();
+        return;
+      }
+      if (!appState.roleId) {
+        errEl.textContent = `Выберите одну из 6 ролей, чтобы система сформировала ваши тематические задания.`;
+        return;
+      }
+
+      errEl.textContent = ``;
+      appState.fio = fio;
+      appState.group = group;
+      appState.started = true;
+      appState.completed = false;
+      appState.currentLoc = 0;
+      persistState();
+      restoreUI();
+    }
+
+    // =========================================================================
+    // 5. LOCATION RENDERING & NAVIGATION
+    // =========================================================================
+    function isLocationComplete(locIdx) {
+      const qDone = [0, 1, 2].every(hs => appState.answers[`${locIdx}_${hs}`] !== undefined);
+      const dDone = appState.dilemmas[`${locIdx}`] !== undefined;
+      return qDone && dDone;
+    }
+
+    function renderRouteStrip() {
+      const cellsEl = document.getElementById(`route-cells`);
+      const labelEl = document.getElementById(`route-strip-label`);
+      if (!cellsEl || !labelEl) return;
+
+      if (appState.completed) {
+        labelEl.textContent = `Маршрутный альманах · Все 10 локаций завершены`;
+      } else {
+        labelEl.textContent = `Маршрутный альманах · Локация ${appState.currentLoc + 1} из 10`;
+      }
+
+      cellsEl.innerHTML = LOCATIONS.map((loc, idx) => {
+        const done = isLocationComplete(idx);
+        const partial = [0, 1, 2].some(h => appState.answers[`${idx}_${h}`] !== undefined) || appState.dilemmas[`${idx}`] !== undefined;
+        let cls = `season-cell`;
+        if (done) cls += ` is-peak`;
+        else if (idx === appState.currentLoc || partial) cls += ` is-prep`;
+
+        const canJump = !appState.completed && (idx <= appState.currentLoc || done);
+        const numStr = idx + 1 < 10 ? `0${idx + 1}` : `${idx + 1}`;
+        return `<button type="button" class="${cls}" ${canJump ? `` : `disabled`} onclick="jumpToLocation(${idx})" title="${loc.title}">${numStr}</button>`;
+      }).join(``);
+    }
+
+    function jumpToLocation(idx) {
+      if (appState.completed) return;
+      appState.currentLoc = idx;
+      persistState();
+      renderCurrentLocation();
+    }
+
+    function renderCurrentLocation() {
+      const locIdx = appState.currentLoc;
+      const loc = LOCATIONS[locIdx];
+      renderRouteStrip();
+
+      const kickerEl = document.getElementById(`loc-kicker`);
+      const titleEl = document.getElementById(`loc-title`);
+      const descEl = document.getElementById(`loc-desc`);
+      const capEl = document.getElementById(`scene-caption`);
+      const msgEl = document.getElementById(`loc-nav-msg`);
+
+      if (kickerEl) kickerEl.textContent = loc.kicker;
+      if (titleEl) titleEl.textContent = loc.title;
+      if (descEl) descEl.textContent = loc.desc;
+      if (capEl) capEl.textContent = `Станция ${locIdx + 1}/10 · ${loc.title}`;
+      if (msgEl) msgEl.textContent = ``;
+
+      // Position 3 hotspot pins strictly onto their objects
+      loc.hotspots.forEach((hs, idx) => {
+        const pin = document.getElementById(`pin-${idx}`);
+        if (!pin) return;
+        pin.style.left = `${hs.x}%`;
+        pin.style.top = `${hs.y}%`;
+        const isDone = appState.answers[`${locIdx}_${idx}`] !== undefined;
+        pin.classList.toggle(`is-done`, isDone);
+        pin.title = `Точка ${idx + 1}: ${hs.obj}`;
+      });
+
+      // Render hotspot list
+      const listEl = document.getElementById(`hotspot-list`);
+      if (listEl) {
+        listEl.innerHTML = loc.hotspots.map((hs, idx) => {
+          const isDone = appState.answers[`${locIdx}_${idx}`] !== undefined;
+          return `
+            <button type="button" class="hotspot-row ${isDone ? `is-done` : ``}" onclick="openHotspot(${idx})">
+              <span class="hotspot-num">${idx + 1}</span>
+              <span class="hotspot-info">
+                <span class="hotspot-obj">${hs.obj}</span>
+                <span class="hotspot-sphere">${hs.sphere} · ${isDone ? `Зафиксировано` : `Требуется осмотр`}</span>
+              </span>
+              <span style="font-family:var(--font-label); font-size:0.75rem;">${isDone ? `Изм.` : `Открыть`}</span>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      // Dilemma status
+      const dBox = document.getElementById(`dilemma-box`);
+      const dTitle = document.getElementById(`dilemma-title`);
+      const dStatus = document.getElementById(`dilemma-status`);
+      const dBtn = document.getElementById(`btn-open-dilemma`);
+      const dDone = appState.dilemmas[`${locIdx}`] !== undefined;
+      if (dBox) dBox.classList.toggle(`is-resolved`, dDone);
+      if (dTitle) dTitle.textContent = loc.dilemma.title;
+      if (dStatus) dStatus.textContent = dDone ? `Решение зафиксировано в полевом журнале.` : `Необходимо принять решение по осознанному потреблению.`;
+      if (dBtn) dBtn.textContent = dDone ? `Изменить решение` : `Принять решение`;
+
+      // Nav buttons
+      const prevBtn = document.getElementById(`btn-prev-loc`);
+      const nextBtn = document.getElementById(`btn-next-loc`);
+      if (prevBtn) prevBtn.disabled = locIdx === 0;
+      if (nextBtn) {
+        nextBtn.textContent = locIdx === LOCATIONS.length - 1 ? `Завершить и получить оценку` : `Следующая локация`;
+      }
+
+      // Render photorealistic procedural scene
+      const canvas = document.getElementById(`scene-canvas`);
+      if (canvas) {
+        drawPhotorealisticScene(canvas, loc.sceneType, locIdx);
+      }
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function prevLocation() {
+      if (appState.currentLoc > 0) {
+        appState.currentLoc -= 1;
+        persistState();
+        renderCurrentLocation();
+      }
+    }
+
+    function nextLocation() {
+      const locIdx = appState.currentLoc;
+      const msgEl = document.getElementById(`loc-nav-msg`);
+      if (!isLocationComplete(locIdx)) {
+        if (msgEl) {
+          msgEl.textContent = `Чтобы продолжить маршрут, исследуйте все 3 точки (1, 2, 3) и примите решение по дилемме локации.`;
+        }
+        return;
+      }
+      if (locIdx < LOCATIONS.length - 1) {
+        appState.currentLoc += 1;
+        persistState();
+        renderCurrentLocation();
+        window.scrollTo({ top: 0, behavior: `smooth` });
+      } else {
+        appState.completed = true;
+        persistState();
+        restoreUI();
+        window.scrollTo({ top: 0, behavior: `smooth` });
+      }
+    }
+
+    function confirmReset(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Нажмите ещё раз для сброса`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Сбросить прогресс`;
+      appState = {
+        fio: appState.fio,
+        group: appState.group,
+        roleId: appState.roleId,
+        started: false,
+        completed: false,
+        currentLoc: 0,
+        answers: {},
+        dilemmas: {}
+      };
+      persistState();
+      restoreUI();
+    }
+
+    // =========================================================================
+    // 6. POPUP MODALS (NO IMMEDIATE CORRECT/INCORRECT FEEDBACK!)
+    // =========================================================================
+    function openHotspot(hsIdx) {
+      const locIdx = appState.currentLoc;
+      const hs = LOCATIONS[locIdx].hotspots[hsIdx];
+      const qObj = getHotspotQuestion(locIdx, hsIdx);
+      const savedChoice = appState.answers[`${locIdx}_${hsIdx}`];
+
+      activeModal = { type: `hotspot`, locIdx, hsIdx, selectedIdx: savedChoice };
+
+      const kicker = document.getElementById(`modal-kicker`);
+      const title = document.getElementById(`modal-title`);
+      const ctx = document.getElementById(`modal-context`);
+      const qEl = document.getElementById(`modal-question`);
+      const errEl = document.getElementById(`modal-error`);
+
+      const roleTag = qObj.isRoleSpecific
+        ? `Спецвопрос для роли «${getRoleObj(appState.roleId).name}»`
+        : `Базовый вопрос курса`;
+
+      if (kicker) kicker.textContent = `Точка ${hsIdx + 1} · ${hs.sphere} · ${BLOCK_NAMES[hs.block]}`;
+      if (title) title.textContent = hs.obj;
+      if (ctx) ctx.textContent = `${roleTag}. Ваш выбор сохраняется анонимно без немедленной проверки — итоговый разбор откроется в финале.`;
+      if (qEl) qEl.textContent = qObj.q;
+      if (errEl) errEl.textContent = ``;
+
+      renderModalOptions(qObj.opts, savedChoice);
+      openModalBackdrop();
+    }
+
+    function openDilemma() {
+      const locIdx = appState.currentLoc;
+      const dil = LOCATIONS[locIdx].dilemma;
+      const savedChoice = appState.dilemmas[`${locIdx}`];
+
+      activeModal = { type: `dilemma`, locIdx, selectedIdx: savedChoice };
+
+      const kicker = document.getElementById(`modal-kicker`);
+      const title = document.getElementById(`modal-title`);
+      const ctx = document.getElementById(`modal-context`);
+      const qEl = document.getElementById(`modal-question`);
+      const errEl = document.getElementById(`modal-error`);
+
+      if (kicker) kicker.textContent = `Экологическая дилемма · Станция ${locIdx + 1}`;
+      if (title) title.textContent = dil.title;
+      if (ctx) ctx.textContent = `Ситуация осознанного потребления. Выберите стратегию поведения, которой вы будете придерживаться.`;
+      if (qEl) qEl.textContent = dil.prompt;
+      if (errEl) errEl.textContent = ``;
+
+      renderModalOptions(dil.opts.map(o => o.text), savedChoice);
+      openModalBackdrop();
+    }
+
+    function renderModalOptions(opts, selectedIdx) {
+      const container = document.getElementById(`modal-options`);
+      if (!container) return;
+      const letters = [`А`, `Б`, `В`, `Г`];
+      container.innerHTML = opts.map((text, idx) => `
+        <button type="button" class="option-btn ${selectedIdx === idx ? `is-chosen` : ``}" onclick="chooseModalOption(${idx})">
+          <span class="option-letter">${letters[idx]}.</span>
+          <span>${text}</span>
+        </button>
+      `).join(``);
+    }
+
+    function chooseModalOption(idx) {
+      if (!activeModal) return;
+      activeModal.selectedIdx = idx;
+      const btns = document.querySelectorAll(`#modal-options .option-btn`);
+      btns.forEach((b, i) => b.classList.toggle(`is-chosen`, i === idx));
+      const errEl = document.getElementById(`modal-error`);
+      if (errEl) errEl.textContent = ``;
+    }
+
+    function submitModalChoice() {
+      if (!activeModal) return;
+      if (activeModal.selectedIdx === undefined) {
+        const errEl = document.getElementById(`modal-error`);
+        if (errEl) errEl.textContent = `Выберите один из вариантов ответа перед сохранением.`;
+        return;
+      }
+      if (activeModal.type === `hotspot`) {
+        appState.answers[`${activeModal.locIdx}_${activeModal.hsIdx}`] = activeModal.selectedIdx;
+      } else if (activeModal.type === `dilemma`) {
+        appState.dilemmas[`${activeModal.locIdx}`] = activeModal.selectedIdx;
+      }
+      persistState();
+      closeModal();
+      renderCurrentLocation();
+    }
+
+    function openModalBackdrop() {
+      const bd = document.getElementById(`modal-backdrop`);
+      if (bd) bd.classList.add(`is-open`);
+    }
+
+    function closeModal() {
+      const bd = document.getElementById(`modal-backdrop`);
+      if (bd) bd.classList.remove(`is-open`);
+      activeModal = null;
+    }
+
+    document.addEventListener(`keydown`, function(e) {
+      if (e.key === `Escape`) closeModal();
+    });
+
+    // =========================================================================
+    // 7. SCORING, RECOMMENDATIONS, CERTIFICATE & PNG SCREENSHOT GENERATOR
+    // =========================================================================
+    function computeEvaluation() {
+      let correctCount = 0;
+      const blockStats = {
+        atm: { ok: 0, total: 0 },
+        hyd: { ok: 0, total: 0 },
+        lit: { ok: 0, total: 0 },
+        bio: { ok: 0, total: 0 },
+        tox: { ok: 0, total: 0 }
+      };
+
+      const questionReviews = [];
+      LOCATIONS.forEach((loc, lIdx) => {
+        loc.hotspots.forEach((hs, hIdx) => {
+          const qObj = getHotspotQuestion(lIdx, hIdx);
+          const userAns = appState.answers[`${lIdx}_${hIdx}`];
+          const isOk = userAns === qObj.ans;
+          if (isOk) correctCount += 1;
+          if (blockStats[hs.block]) {
+            blockStats[hs.block].total += 1;
+            if (isOk) blockStats[hs.block].ok += 1;
+          }
+          questionReviews.push({
+            locTitle: `${lIdx + 1}. ${loc.title}`,
+            obj: hs.obj,
+            sphere: hs.sphere,
+            q: qObj.q,
+            userText: userAns !== undefined ? qObj.opts[userAns] : `Нет ответа`,
+            correctText: qObj.opts[qObj.ans],
+            isOk,
+            exp: qObj.exp
+          });
+        });
+      });
+
+      let ecoRaw = 0;
+      const ecoMax = LOCATIONS.length * 2;
+      const dilemmaReviews = [];
+      LOCATIONS.forEach((loc, lIdx) => {
+        const dIdx = appState.dilemmas[`${lIdx}`];
+        const chosen = dIdx !== undefined ? loc.dilemma.opts[dIdx] : null;
+        const pts = chosen ? chosen.eco : 0;
+        ecoRaw += pts;
+        const bestOpt = loc.dilemma.opts.find(o => o.eco === 2) || loc.dilemma.opts[0];
+        dilemmaReviews.push({
+          locTitle: `${lIdx + 1}. ${loc.dilemma.title}`,
+          userText: chosen ? chosen.text : `Не выбрано`,
+          pts,
+          bestText: bestOpt.text,
+          exp: loc.dilemma.bestExp
+        });
+      });
+
+      // Weighted score out of 100: 75% course knowledge (30 questions), 25% conscious eco-decisions (10 dilemmas)
+      const knowledgePct = (correctCount / 30) * 100;
+      const ecoPct = (ecoRaw / ecoMax) * 100;
+      const totalScore = Math.round(knowledgePct * 0.75 + ecoPct * 0.25);
+
+      let grade = `Требуется доработка (2)`;
+      let summary = `Порог освоения базовых понятий не пройден. Рекомендуется повторно изучить лекции по западающим блокам.`;
+      if (totalScore >= 85) {
+        grade = `Отлично (5)`;
+        summary = `Высокий уровень химико-экологической компетентности и зрелые решения в области осознанного потребления.`;
+      } else if (totalScore >= 70) {
+        grade = `Хорошо (4)`;
+        summary = `Уверенное владение материалами курса и ответственный подход к выбору бытовых и производственных практик.`;
+      } else if (totalScore >= 52) {
+        grade = `Удовлетворительно (3)`;
+        summary = `Базовые закономерности усвоены, но требуется углублённая проработка количественных нормативов и циклов веществ.`;
+      }
+
+      return { correctCount, ecoRaw, ecoMax, ecoPct: Math.round(ecoPct), totalScore, grade, summary, blockStats, questionReviews, dilemmaReviews };
+    }
+
+    function renderResults() {
+      const ev = computeEvaluation();
+      const roleName = getRoleObj(appState.roleId).name;
+      const todayStr = new Date().toLocaleDateString(`ru-RU`, { day: `2-digit`, month: `long`, year: `numeric` });
+
+      const gText = document.getElementById(`res-grade-text`);
+      const sText = document.getElementById(`res-summary-text`);
+      const kScore = document.getElementById(`res-knowledge-score`);
+      const eScore = document.getElementById(`res-eco-score`);
+
+      if (gText) gText.textContent = `${ev.grade} · ${ev.totalScore}/100`;
+      if (sText) sText.textContent = ev.summary;
+      if (kScore) kScore.textContent = `${ev.correctCount} / 30`;
+      if (eScore) eScore.textContent = `${ev.ecoPct}%`;
+
+      // Block bars
+      const barsEl = document.getElementById(`res-block-bars`);
+      if (barsEl) {
+        barsEl.innerHTML = Object.keys(BLOCK_NAMES).map(key => {
+          const st = ev.blockStats[key];
+          const pct = st.total > 0 ? Math.round((st.ok / st.total) * 100) : 0;
+          return `
+            <div class="bar-row">
+              <div class="bar-head">
+                <span>${BLOCK_NAMES[key]}</span>
+                <span>${st.ok}/${st.total} (${pct}%)</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      // Certificate fields
+      const cDate = document.getElementById(`cert-date-pill`);
+      const cFio = document.getElementById(`cert-fio`);
+      const cGrp = document.getElementById(`cert-group`);
+      const cRole = document.getElementById(`cert-role`);
+      const cScore = document.getElementById(`cert-score`);
+      if (cDate) cDate.textContent = todayStr;
+      if (cFio) cFio.textContent = appState.fio;
+      if (cGrp) cGrp.textContent = appState.group;
+      if (cRole) cRole.textContent = roleName;
+      if (cScore) cScore.textContent = `${ev.totalScore} баллов — ${ev.grade}`;
+
+      // Recommendations
+      const recEl = document.getElementById(`res-recommendations`);
+      if (recEl) {
+        const recs = [];
+        Object.keys(BLOCK_NAMES).forEach(key => {
+          const st = ev.blockStats[key];
+          const pct = st.total > 0 ? (st.ok / st.total) * 100 : 100;
+          if (pct < 70) {
+            recs.push(`Повторите раздел «${BLOCK_NAMES[key]}» (${st.ok} из ${st.total} верных): уделите внимание численным нормативам (ПДК, ОДК, объёмы резервуаров) и механизмам трансформации веществ.`);
+          }
+        });
+        if (ev.ecoPct < 80) {
+          recs.push(`Осознанное потребление (${ev.ecoPct}%): пересмотрите повседневные привычки — отказ от одноразовой тары ПЭТ, выбор косметики без полимерных микрогранул и бесфосфатной химии, снижение вымывания синтетических микроволокон при стирке.`);
+        }
+        if (recs.length === 0) {
+          recs.push(`Отличный баланс теоретических знаний и практической эко-осознанности! Вы уверенно связываете химические процессы геосфер с личным и профессиональным выбором.`);
+        }
+        recEl.innerHTML = recs.map(r => `<div class="review-item" style="margin:0;">${r}</div>`).join(``);
+      }
+
+      renderReviewList(ev);
+    }
+
+    function switchReviewTab(tab) {
+      activeReviewTab = tab;
+      const bQ = document.getElementById(`tab-rev-q`);
+      const bD = document.getElementById(`tab-rev-d`);
+      if (bQ && bD) {
+        bQ.className = tab === `q` ? `btn btn-primary` : `btn btn-secondary`;
+        bD.className = tab === `d` ? `btn btn-primary` : `btn btn-secondary`;
+      }
+      renderReviewList(computeEvaluation());
+    }
+
+    function renderReviewList(ev) {
+      const listEl = document.getElementById(`review-list`);
+      if (!listEl) return;
+
+      if (activeReviewTab === `q`) {
+        listEl.innerHTML = ev.questionReviews.map(item => `
+          <div class="review-item">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.5rem; margin-bottom:0.4rem;">
+              <span style="font-family:var(--font-label); font-size:0.78rem; color:var(--secondary);">${item.locTitle} · ${item.obj} (${item.sphere})</span>
+              <span class="review-badge ${item.isOk ? `is-ok` : `is-miss`}">${item.isOk ? `Верно` : `Ошибка`}</span>
+            </div>
+            <div style="font-weight:700; margin-bottom:0.4rem;">${item.q}</div>
+            <div style="font-size:0.92rem;"><strong>Ваш ответ:</strong> ${item.userText}</div>
+            ${!item.isOk ? `<div style="font-size:0.92rem; color:var(--primary);"><strong>Верный ответ:</strong> ${item.correctText}</div>` : ``}
+            <div style="font-size:0.88rem; color:var(--on-surface-variant); margin-top:0.35rem;">${item.exp}</div>
+          </div>
+        `).join(``);
+      } else {
+        listEl.innerHTML = ev.dilemmaReviews.map(item => `
+          <div class="review-item">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.5rem; margin-bottom:0.4rem;">
+              <span style="font-family:var(--font-label); font-size:0.78rem; color:var(--secondary);">${item.locTitle}</span>
+              <span class="review-badge ${item.pts === 2 ? `is-ok` : `is-miss`}">${item.pts === 2 ? `Оптимальное решение` : item.pts === 1 ? `Компромисс` : `Высокий экослед`}</span>
+            </div>
+            <div style="font-size:0.92rem;"><strong>Ваш выбор:</strong> ${item.userText}</div>
+            ${item.pts < 2 ? `<div style="font-size:0.92rem; color:var(--primary); margin-top:0.2rem;"><strong>Рекомендуемое решение:</strong> ${item.bestText}</div>` : ``}
+            <div style="font-size:0.88rem; color:var(--on-surface-variant); margin-top:0.35rem;">${item.exp}</div>
+          </div>
+        `).join(``);
+      }
+    }
+
+    function downloadCertificatePng() {
+      const ev = computeEvaluation();
+      const roleName = getRoleObj(appState.roleId).name;
+      const todayStr = new Date().toLocaleDateString(`ru-RU`);
+
+      const c = document.createElement(`canvas`);
+      if (!c || typeof c.getContext !== `function`) return;
+      c.width = 1200;
+      c.height = 760;
+      const ctx = c.getContext(`2d`);
+      if (!ctx) return;
+
+      // Canopy styled certificate canvas
+      ctx.fillStyle = `#faf6ef`;
+      ctx.fillRect(0, 0, 1200, 760);
+
+      ctx.strokeStyle = `#366948`;
+      ctx.lineWidth = 8;
+      ctx.strokeRect(28, 28, 1144, 704);
+
+      ctx.fillStyle = `#d8efe0`;
+      ctx.fillRect(52, 52, 1096, 130);
+
+      ctx.fillStyle = `#1f4d30`;
+      ctx.font = `600 20px monospace`;
+      ctx.fillText(`ИТОГОВАЯ КАРТОЧКА ЭКСПЕДИЦИИ · ХИМИЯ ОКРУЖАЮЩЕЙ СРЕДЫ`, 82, 98);
+
+      ctx.font = `700 36px Georgia, serif`;
+      ctx.fillText(`Результаты освоения дисциплины`, 82, 148);
+
+      ctx.fillStyle = `#2a302b`;
+      ctx.font = `600 18px monospace`;
+      ctx.fillText(`СТУДЕНТ (ФИО):`, 82, 240);
+      ctx.fillText(`УЧЕБНАЯ ГРУППА:`, 82, 315);
+      ctx.fillText(`РОЛЬ В ЭКСПЕДИЦИИ:`, 82, 390);
+      ctx.fillText(`ДАТА ПРОХОЖДЕНИЯ:`, 82, 465);
+
+      ctx.font = `700 28px sans-serif`;
+      ctx.fillText(appState.fio, 340, 240);
+      ctx.fillText(appState.group, 340, 315);
+      ctx.fillText(roleName, 340, 390);
+      ctx.fillText(todayStr, 340, 465);
+
+      // Grade box
+      ctx.fillStyle = `#f0eae0`;
+      ctx.fillRect(82, 510, 1036, 175);
+      ctx.strokeStyle = `#cbc5b8`;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(82, 510, 1036, 175);
+
+      ctx.fillStyle = `#8f5822`;
+      ctx.font = `700 18px monospace`;
+      ctx.fillText(`ИТОГОВАЯ ОЦЕНКА И ПОКАЗАТЕЛИ`, 112, 550);
+
+      ctx.fillStyle = `#366948`;
+      ctx.font = `700 44px Georgia, serif`;
+      ctx.fillText(`${ev.grade}  (${ev.totalScore} / 100)`, 112, 608);
+
+      ctx.fillStyle = `#2a302b`;
+      ctx.font = `600 22px sans-serif`;
+      ctx.fillText(`Теоретические задания: ${ev.correctCount} из 30   |   Индекс осознанного потребления: ${ev.ecoPct}%`, 112, 654);
+
+      const dataUrl = typeof c.toDataURL === `function` ? c.toDataURL(`image/png`) : ``;
+      if (!dataUrl || typeof dataUrl !== `string` || !dataUrl.includes(`,`)) return;
+      const base64 = dataUrl.split(`,`)[1];
+      if (!base64) return;
+      const safeGroup = (appState.group || `student`).replace(/[^a-zA-Zа-яА-Я0-9_-]/g, `_`);
+      const filename = `ecochem_${safeGroup}.png`;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: base64,
+          contentType: `image/png`,
+          encoding: `base64`,
+          filename
+        });
+      } else {
+        const link = document.createElement(`a`);
+        link.href = dataUrl;
+        link.download = filename;
+        link.click();
+      }
+    }
+
+    // =========================================================================
+    // 8. PHOTOREALISTIC PROCEDURAL CANVAS SCENES (10 Distinct Environments)
+    // =========================================================================
+    function seededRand(seed) {
+      let s = seed % 2147483647;
+      if (s <= 0) s += 2147483646;
+      return function() {
+        s = (s * 16807) % 2147483647;
+        return (s - 1) / 2147483646;
+      };
+    }
+
+    function drawPhotorealisticScene(canvas, type, seedIndex) {
+      if (!canvas || !canvas.parentElement || typeof canvas.getContext !== `function`) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const w = Math.max(800, Math.round(rect.width * 1.4));
+      const h = Math.round(w * (rect.height / Math.max(1, rect.width)));
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+      const rnd = seededRand(101 + seedIndex * 37);
+
+      // Helper: volumetric cloud bank
+      function drawClouds(yBase, alpha, tint, count) {
+        for (let i = 0; i < count; i++) {
+          const cx = rnd() * w;
+          const cy = yBase + (rnd() - 0.5) * h * 0.16;
+          const rx = w * (0.09 + rnd() * 0.14);
+          const ry = h * (0.03 + rnd() * 0.05);
+          const g = ctx.createRadialGradient(cx, cy - ry * 0.3, rx * 0.1, cx, cy, rx);
+          g.addColorStop(0, `rgba(${tint}, ${alpha})`);
+          g.addColorStop(1, `rgba(${tint}, 0)`);
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Helper: atmospheric ridge / mountain layer
+      function drawRidge(yMid, amp, colorTop, colorBot, stepCount) {
+        const g = ctx.createLinearGradient(0, yMid - amp, 0, h);
+        g.addColorStop(0, colorTop);
+        g.addColorStop(1, colorBot);
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        for (let i = 0; i <= stepCount; i++) {
+          const px = (i / stepCount) * w;
+          const n = Math.sin(i * 0.7 + seedIndex) * 0.5 + Math.cos(i * 1.43 + seedIndex * 2) * 0.35 + (rnd() - 0.5) * 0.25;
+          ctx.lineTo(px, yMid - n * amp);
+        }
+        ctx.lineTo(w, h);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // Helper: water body with Fresnel gradient, ripples, reflections
+      function drawWater(yTop, yBot, colTop, colBot, rippleCol) {
+        const wg = ctx.createLinearGradient(0, yTop, 0, yBot);
+        wg.addColorStop(0, colTop);
+        wg.addColorStop(1, colBot);
+        ctx.fillStyle = wg;
+        ctx.fillRect(0, yTop, w, yBot - yTop);
+        for (let i = 0; i < 160; i++) {
+          const rx = rnd() * w;
+          const ry = yTop + rnd() * (yBot - yTop);
+          const t = (ry - yTop) / (yBot - yTop);
+          const rw = (14 + t * 55) * (0.6 + rnd());
+          ctx.fillStyle = `rgba(${rippleCol}, ${0.06 + (1 - t) * 0.14})`;
+          ctx.fillRect(rx, ry, rw, 1 + t * 2);
+        }
+      }
+
+      // Helper: photographic sun glow + rays
+      function drawSun(sx, sy, rad, colCore, colHalo) {
+        const sg = ctx.createRadialGradient(sx, sy, 4, sx, sy, rad);
+        sg.addColorStop(0, colCore);
+        sg.addColorStop(0.25, colHalo);
+        sg.addColorStop(1, `rgba(255,255,255,0)`);
+        ctx.fillStyle = sg;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      // Helper: pine tree silhouette
+      function drawPine(tx, ty, scale, col) {
+        ctx.fillStyle = col;
+        for (let tier = 0; tier < 4; tier++) {
+          const tw = (18 - tier * 3) * scale;
+          const th = 22 * scale;
+          const y0 = ty - tier * 13 * scale;
+          ctx.beginPath();
+          ctx.moveTo(tx, y0 - th);
+          ctx.lineTo(tx - tw, y0);
+          ctx.lineTo(tx + tw, y0);
+          ctx.closePath();
+          ctx.fill();
+        }
+      }
+
+      // Helper: smoke / aerosol plume
+      function drawPlume(x0, y0, dx, dy, spread, puffs, rgb, alpha) {
+        for (let i = 0; i < puffs; i++) {
+          const t = i / puffs;
+          const px = x0 + dx * t + (rnd() - 0.5) * spread * t;
+          const py = y0 + dy * t + (rnd() - 0.5) * spread * 0.4 * t;
+          const r = 10 + t * spread * 0.85;
+          const g = ctx.createRadialGradient(px, py, 2, px, py, r);
+          g.addColorStop(0, `rgba(${rgb}, ${alpha * (1 - t * 0.7)})`);
+          g.addColorStop(1, `rgba(${rgb}, 0)`);
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(px, py, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // === SCENE IMPLEMENTATIONS ===
+      if (type === `alpine`) {
+        const sky = ctx.createLinearGradient(0, 0, 0, h * 0.55);
+        sky.addColorStop(0, `#27578a`);
+        sky.addColorStop(0.55, `#73a7d1`);
+        sky.addColorStop(1, `#dbeaf4`);
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+        drawSun(w * 0.50, h * 0.16, w * 0.35, `rgba(255,250,232,0.95)`, `rgba(255,240,195,0.28)`);
+        drawClouds(h * 0.18, 0.55, `255,255,255`, 14);
+        drawRidge(h * 0.42, h * 0.18, `#5d748a`, `#2f4052`, 18);
+        // Snow caps
+        ctx.fillStyle = `rgba(248, 252, 255, 0.78)`;
+        for (let i = 0; i < 6; i++) {
+          const px = w * (0.12 + i * 0.16);
+          ctx.beginPath();
+          ctx.moveTo(px, h * 0.25);
+          ctx.lineTo(px - w * 0.04, h * 0.35);
+          ctx.lineTo(px + w * 0.05, h * 0.36);
+          ctx.closePath();
+          ctx.fill();
+        }
+        drawRidge(h * 0.50, h * 0.09, `#375447`, `#1d3026`, 24);
+        drawWater(h * 0.52, h, `#467b99`, `#1b3b4f`, `230,245,255`);
+        // Mountain reflection in lake
+        ctx.fillStyle = `rgba(38, 60, 72, 0.25)`;
+        ctx.fillRect(w * 0.25, h * 0.54, w * 0.55, h * 0.14);
+        // Rocky foreground slope (left-bottom for Pin 3)
+        const rock = ctx.createLinearGradient(0, h * 0.62, w * 0.42, h);
+        rock.addColorStop(0, `#68665e`);
+        rock.addColorStop(1, `#33362f`);
+        ctx.fillStyle = rock;
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.58);
+        ctx.lineTo(w * 0.35, h * 0.72);
+        ctx.lineTo(w * 0.42, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        ctx.fill();
+        for (let i = 0; i < 7; i++) drawPine(w * (0.04 + i * 0.045), h * (0.68 + rnd() * 0.12), 0.7 + rnd() * 0.5, `#1d3325`);
+      }
+
+      else if (type === `city`) {
+        const sky = ctx.createLinearGradient(0, 0, 0, h * 0.58);
+        sky.addColorStop(0, `#5c6f7d`);
+        sky.addColorStop(0.6, `#c2b59b`);
+        sky.addColorStop(1, `#e0c9a6`);
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+        drawSun(w * 0.22, h * 0.22, w * 0.28, `rgba(255,232,190,0.8)`, `rgba(235,190,130,0.22)`);
+        // Distant skyline
+        for (let i = 0; i < 24; i++) {
+          const bx = i * (w / 22);
+          const bw = w * (0.03 + rnd() * 0.035);
+          const bh = h * (0.14 + rnd() * 0.28);
+          ctx.fillStyle = `rgb(${55 + i % 3 * 12}, ${64 + i % 2 * 10}, ${74})`;
+          ctx.fillRect(bx, h * 0.56 - bh, bw, bh);
+          ctx.fillStyle = `rgba(255, 224, 155, 0.35)`;
+          for (let wy = h * 0.56 - bh + 8; wy < h * 0.54; wy += 12) {
+            for (let wx = bx + 5; wx < bx + bw - 6; wx += 9) {
+              if (rnd() > 0.45) ctx.fillRect(wx, wy, 4, 6);
+            }
+          }
+        }
+        // Smokestacks on right (Pin 1)
+        ctx.fillStyle = `#383b3e`;
+        ctx.fillRect(w * 0.71, h * 0.28, w * 0.025, h * 0.28);
+        ctx.fillRect(w * 0.77, h * 0.31, w * 0.022, h * 0.25);
+        drawPlume(w * 0.72, h * 0.28, -w * 0.22, -h * 0.10, 65, 22, `215,205,190`, 0.45);
+        drawPlume(w * 0.78, h * 0.31, -w * 0.18, -h * 0.09, 55, 18, `195,190,182`, 0.40);
+        // Photochemical smog haze band
+        const smog = ctx.createLinearGradient(0, h * 0.25, 0, h * 0.56);
+        smog.addColorStop(0, `rgba(218, 178, 120, 0)`);
+        smog.addColorStop(0.7, `rgba(210, 172, 118, 0.35)`);
+        smog.addColorStop(1, `rgba(195, 165, 130, 0.45)`);
+        ctx.fillStyle = smog;
+        ctx.fillRect(0, h * 0.25, w, h * 0.35);
+        // Urban river (Pin 2)
+        drawWater(h * 0.58, h, `#3a5562`, `#20323a`, `210,220,220`);
+        // Embankment & green strip (Pin 3)
+        ctx.fillStyle = `#6e6a61`;
+        ctx.fillRect(0, h * 0.55, w, h * 0.05);
+        const lawn = ctx.createLinearGradient(0, h * 0.65, w * 0.34, h);
+        lawn.addColorStop(0, `#4d6941`);
+        lawn.addColorStop(1, `#2e4026`);
+        ctx.fillStyle = lawn;
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.64);
+        ctx.lineTo(w * 0.32, h * 0.76);
+        ctx.lineTo(w * 0.38, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        ctx.fill();
+        for (let i = 0; i < 6; i++) {
+          ctx.fillStyle = `#3c5933`;
+          ctx.beginPath();
+          ctx.arc(w * (0.05 + i * 0.045), h * (0.72 + (i % 2) * 0.05), 18 + rnd() * 10, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      else if (type === `agro`) {
+        const sky = ctx.createLinearGradient(0, 0, 0, h * 0.45);
+        sky.addColorStop(0, `#487eb0`);
+        sky.addColorStop(1, `#dfebf2`);
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+        drawClouds(h * 0.16, 0.65, `255,255,255`, 10);
+        // Far tree line
+        drawRidge(h * 0.44, h * 0.03, `#46663d`, `#314a2b`, 30);
+        // Soil & crop field
+        const field = ctx.createLinearGradient(0, h * 0.44, 0, h);
+        field.addColorStop(0, `#5b6e35`);
+        field.addColorStop(0.35, `#4d5c2b`);
+        field.addColorStop(1, `#3a2d21`);
+        ctx.fillStyle = field;
+        ctx.fillRect(0, h * 0.44, w, h * 0.56);
+        // Furrows perspective (Pin 2 on dark chernozem left)
+        for (let i = -8; i < 18; i++) {
+          ctx.strokeStyle = i < 4 ? `rgba(38, 26, 16, 0.55)` : `rgba(110, 130, 58, 0.45)`;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(w * 0.48 + i * 28, h * 0.44);
+          ctx.lineTo(w * 0.48 + i * 115, h);
+          ctx.stroke();
+        }
+        // Drainage canal on right (Pin 3)
+        ctx.fillStyle = `#436675`;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.72, h * 0.45);
+        ctx.lineTo(w * 0.77, h * 0.45);
+        ctx.lineTo(w * 0.96, h);
+        ctx.lineTo(w * 0.68, h);
+        ctx.closePath();
+        ctx.fill();
+        // Tractor & sprayer boom (Pin 1)
+        ctx.fillStyle = `#2d6a4f`;
+        ctx.fillRect(w * 0.34, h * 0.42, w * 0.06, h * 0.06);
+        ctx.fillStyle = `#1b4332`;
+        ctx.fillRect(w * 0.35, h * 0.38, w * 0.03, h * 0.04);
+        ctx.strokeStyle = `#d8dee0`;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.20, h * 0.44);
+        ctx.lineTo(w * 0.54, h * 0.44);
+        ctx.stroke();
+        drawPlume(w * 0.37, h * 0.42, -w * 0.04, -h * 0.18, 95, 24, `245,250,255`, 0.48);
+      }
+
+      else if (type === `powerplant`) {
+        const sky = ctx.createLinearGradient(0, 0, 0, h * 0.55);
+        sky.addColorStop(0, `#34495e`);
+        sky.addColorStop(0.6, `#95a5a6`);
+        sky.addColorStop(1, `#e8cbb1`);
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+        drawSun(w * 0.65, h * 0.24, w * 0.25, `rgba(255,220,175,0.85)`, `rgba(255,180,120,0.2)`);
+        // Cooling towers & tall stack (Pin 1)
+        ctx.fillStyle = `#6e7378`;
+        [0.24, 0.36].forEach(cx => {
+          ctx.beginPath();
+          ctx.moveTo(w * (cx - 0.05), h * 0.54);
+          ctx.quadraticCurveTo(w * (cx - 0.025), h * 0.38, w * (cx - 0.035), h * 0.28);
+          ctx.lineTo(w * (cx + 0.035), h * 0.28);
+          ctx.quadraticCurveTo(w * (cx + 0.025), h * 0.38, w * (cx + 0.05), h * 0.54);
+          ctx.closePath();
+          ctx.fill();
+        });
+        ctx.fillStyle = `#454a4f`;
+        ctx.fillRect(w * 0.44, h * 0.16, w * 0.022, h * 0.38);
+        drawPlume(w * 0.36, h * 0.28, w * 0.12, -h * 0.15, 75, 22, `250,248,244`, 0.55);
+        drawPlume(w * 0.45, h * 0.16, w * 0.18, -h * 0.08, 60, 20, `175,172,168`, 0.45);
+        // Cooling pond (Pin 2)
+        drawWater(h * 0.54, h, `#3a5e6d`, `#1f3640`, `240,220,195`);
+        // Coal pile on left shore (Pin 3)
+        const coal = ctx.createLinearGradient(0, h * 0.62, 0, h);
+        coal.addColorStop(0, `#232528`);
+        coal.addColorStop(1, `#111214`);
+        ctx.fillStyle = coal;
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.68);
+        ctx.lineTo(w * 0.18, h * 0.60);
+        ctx.lineTo(w * 0.38, h * 0.85);
+        ctx.lineTo(w * 0.42, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      else if (type === `observatory`) {
+        const sky = ctx.createLinearGradient(0, 0, 0, h * 0.62);
+        sky.addColorStop(0, `#0d1f3c`);
+        sky.addColorStop(0.45, `#2b5c8f`);
+        sky.addColorStop(0.85, `#a8d0e6`);
+        sky.addColorStop(1, `#f7d6b5`);
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+        // Stratospheric ozone band shimmer
+        ctx.fillStyle = `rgba(115, 200, 255, 0.18)`;
+        ctx.fillRect(0, h * 0.10, w, h * 0.10);
+        // Snow ridge & slopes (Pin 3)
+        drawRidge(h * 0.58, h * 0.12, `#dce8f2`, `#8ba6bd`, 20);
+        const snow = ctx.createLinearGradient(0, h * 0.62, 0, h);
+        snow.addColorStop(0, `#eaf2f8`);
+        snow.addColorStop(1, `#9cb4c9`);
+        ctx.fillStyle = snow;
+        ctx.fillRect(0, h * 0.62, w, h * 0.38);
+        // Observatory dome & Lidar beam (Pin 2)
+        ctx.fillStyle = `#d8dee4`;
+        ctx.beginPath();
+        ctx.arc(w * 0.29, h * 0.50, w * 0.055, Math.PI, 0);
+        ctx.fill();
+        ctx.fillStyle = `#8c98a4`;
+        ctx.fillRect(w * 0.235, h * 0.50, w * 0.11, h * 0.12);
+        // Green laser lidar beam
+        ctx.strokeStyle = `rgba(110, 255, 165, 0.55)`;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.29, h * 0.45);
+        ctx.lineTo(w * 0.50, 0);
+        ctx.stroke();
+      }
+
+      else if (type === `chemplant`) {
+        const sky = ctx.createLinearGradient(0, 0, 0, h * 0.52);
+        sky.addColorStop(0, `#38617a`);
+        sky.addColorStop(1, `#d6e4ea`);
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+        drawClouds(h * 0.18, 0.5, `255,255,255`, 10);
+        ctx.fillStyle = `#59666e`;
+        ctx.fillRect(0, h * 0.50, w, h * 0.12);
+        // Flare tower left (Pin 1)
+        ctx.fillStyle = `#3b4248`;
+        ctx.fillRect(w * 0.23, h * 0.26, w * 0.015, h * 0.28);
+        drawSun(w * 0.238, h * 0.24, w * 0.09, `rgba(255,210,100,0.95)`, `rgba(255,120,40,0.35)`);
+        // Green synthesis reactor complex center (Pin 2)
+        ctx.fillStyle = `#d9e2e0`;
+        ctx.fillRect(w * 0.38, h * 0.42, w * 0.18, h * 0.15);
+        ctx.fillStyle = `#366948`;
+        ctx.fillRect(w * 0.40, h * 0.38, w * 0.04, h * 0.18);
+        ctx.fillRect(w * 0.46, h * 0.40, w * 0.04, h * 0.16);
+        ctx.fillStyle = `#70827a`;
+        ctx.fillRect(w * 0.52, h * 0.44, w * 0.08, h * 0.12);
+        // Biological treatment ponds right (Pin 3)
+        ctx.fillStyle = `#485e4c`;
+        ctx.fillRect(0, h * 0.60, w, h * 0.40);
+        drawWater(h * 0.62, h * 0.94, `#2d6a5b`, `#1e473d`, `180,235,210`);
+        ctx.fillStyle = `#6e7869`;
+        ctx.fillRect(0, h * 0.60, w * 0.56, h * 0.40);
+      }
+
+      else if (type === `coast`) {
+        const sky = ctx.createLinearGradient(0, 0, 0, h * 0.46);
+        sky.addColorStop(0, `#3672a1`);
+        sky.addColorStop(1, `#cde3ef`);
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+        drawClouds(h * 0.18, 0.55, `255,255,255`, 12);
+        // Ocean surf (Pin 2)
+        drawWater(h * 0.45, h * 0.72, `#1e5f7a`, `#3c8da3`, `235,250,255`);
+        // White surf foam line
+        ctx.fillStyle = `rgba(250, 253, 255, 0.85)`;
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.66);
+        ctx.quadraticCurveTo(w * 0.45, h * 0.72, w, h * 0.62);
+        ctx.lineTo(w, h * 0.66);
+        ctx.quadraticCurveTo(w * 0.45, h * 0.76, 0, h * 0.70);
+        ctx.closePath();
+        ctx.fill();
+        // Sandy shore (Pin 3)
+        const sand = ctx.createLinearGradient(0, h * 0.66, 0, h);
+        sand.addColorStop(0, `#d6c39f`);
+        sand.addColorStop(1, `#b09872`);
+        ctx.fillStyle = sand;
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.70);
+        ctx.quadraticCurveTo(w * 0.45, h * 0.76, w, h * 0.65);
+        ctx.lineTo(w, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        ctx.fill();
+        // Plastic debris & pellets on shore
+        const debCols = [`#d9534f`, `#3b82f6`, `#f59e0b`, `#ffffff`, `#22c55e`];
+        for (let i = 0; i < 38; i++) {
+          ctx.fillStyle = debCols[i % debCols.length];
+          const px = w * (0.35 + rnd() * 0.55);
+          const py = h * (0.72 + rnd() * 0.22);
+          ctx.fillRect(px, py, 4 + rnd() * 9, 3 + rnd() * 5);
+        }
+      }
+
+      else if (type === `reef`) {
+        const sea = ctx.createLinearGradient(0, 0, 0, h);
+        sea.addColorStop(0, `#4dc4d6`);
+        sea.addColorStop(0.45, `#19708c`);
+        sea.addColorStop(1, `#0a2f42`);
+        ctx.fillStyle = sea;
+        ctx.fillRect(0, 0, w, h);
+        // Underwater sun god rays (Pin 1)
+        for (let i = 0; i < 7; i++) {
+          const rx = w * (0.2 + i * 0.1);
+          const rg = ctx.createLinearGradient(rx, 0, rx + 70, h * 0.75);
+          rg.addColorStop(0, `rgba(215, 252, 255, 0.25)`);
+          rg.addColorStop(1, `rgba(215, 252, 255, 0)`);
+          ctx.fillStyle = rg;
+          ctx.beginPath();
+          ctx.moveTo(rx - 15, 0);
+          ctx.lineTo(rx + 20, 0);
+          ctx.lineTo(rx + 95, h * 0.8);
+          ctx.lineTo(rx + 15, h * 0.8);
+          ctx.closePath();
+          ctx.fill();
+        }
+        // Plankton & microplastic particles
+        for (let i = 0; i < 60; i++) {
+          ctx.fillStyle = i % 4 === 0 ? `rgba(255,140,140,0.65)` : `rgba(215,255,235,0.45)`;
+          ctx.beginPath();
+          ctx.arc(rnd() * w, rnd() * h * 0.75, 1.5 + rnd() * 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Sandy seabed & coral reef (Pin 3)
+        ctx.fillStyle = `#8a8368`;
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.80);
+        ctx.quadraticCurveTo(w * 0.4, h * 0.72, w, h * 0.82);
+        ctx.lineTo(w, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        ctx.fill();
+        // Corals (partially bleached / healthy)
+        const cCols = [`#e07a5f`, `#d9c9b4`, `#c96f53`, `#ece6dc`];
+        for (let i = 0; i < 14; i++) {
+          ctx.fillStyle = cCols[i % cCols.length];
+          const cx = w * (0.08 + i * 0.04);
+          const cy = h * (0.76 + (i % 3) * 0.04);
+          ctx.beginPath();
+          ctx.arc(cx, cy, 16 + rnd() * 20, Math.PI, 0);
+          ctx.fill();
+        }
+        // Fish school (Pin 2)
+        for (let i = 0; i < 12; i++) {
+          const fx = w * (0.58 + rnd() * 0.22);
+          const fy = h * (0.42 + rnd() * 0.18);
+          ctx.fillStyle = i % 2 === 0 ? `#f4a261` : `#98c1d9`;
+          ctx.beginPath();
+          ctx.ellipse(fx, fy, 12, 5, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      else if (type === `soilprofile`) {
+        const sky = ctx.createLinearGradient(0, 0, 0, h * 0.36);
+        sky.addColorStop(0, `#5388b5`);
+        sky.addColorStop(1, `#dcebf2`);
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+        // Forest canopy top (Pin 1)
+        ctx.fillStyle = `#2d4f31`;
+        ctx.fillRect(0, h * 0.28, w, h * 0.12);
+        for (let i = 0; i < 16; i++) {
+          ctx.fillStyle = i % 2 === 0 ? `#38663d` : `#254528`;
+          ctx.beginPath();
+          ctx.arc(w * (i / 14), h * 0.26, 36 + rnd() * 20, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Soil profile cross section left-center (Pin 2)
+        const hA = ctx.createLinearGradient(0, h * 0.38, 0, h * 0.56);
+        hA.addColorStop(0, `#29211b`);
+        hA.addColorStop(1, `#423328`);
+        ctx.fillStyle = hA;
+        ctx.fillRect(0, h * 0.38, w * 0.62, h * 0.20);
+        ctx.fillStyle = `#7a5333`; // Horizon B
+        ctx.fillRect(0, h * 0.58, w * 0.62, h * 0.22);
+        ctx.fillStyle = `#9c8c75`; // Horizon C / parent rock
+        ctx.fillRect(0, h * 0.80, w * 0.62, h * 0.20);
+        // Limestone cliff & groundwater spring right (Pin 3)
+        ctx.fillStyle = `#b8b2a2`;
+        ctx.fillRect(w * 0.62, h * 0.38, w * 0.38, h * 0.32);
+        drawWater(h * 0.68, h, `#3b7085`, `#1f4657`, `220,245,255`);
+      }
+
+      else if (type === `ecocampus`) {
+        const sky = ctx.createLinearGradient(0, 0, 0, h * 0.55);
+        sky.addColorStop(0, `#2d6ea3`);
+        sky.addColorStop(0.65, `#9cc9e8`);
+        sky.addColorStop(1, `#eef6eb`);
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+        drawSun(w * 0.14, h * 0.16, w * 0.25, `rgba(255,252,235,0.92)`, `rgba(255,245,200,0.22)`);
+        drawClouds(h * 0.20, 0.6, `255,255,255`, 10);
+        // Wind turbines (Pin 1)
+        [0.18, 0.29].forEach(wx => {
+          ctx.strokeStyle = `#f4f7f5`;
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.moveTo(w * wx, h * 0.52);
+          ctx.lineTo(w * wx, h * 0.24);
+          ctx.stroke();
+          ctx.lineWidth = 3;
+          [0, 2.09, 4.18].forEach(ang => {
+            ctx.beginPath();
+            ctx.moveTo(w * wx, h * 0.24);
+            ctx.lineTo(w * wx + Math.cos(ang - 0.5) * 44, h * 0.24 + Math.sin(ang - 0.5) * 44);
+            ctx.stroke();
+          });
+        });
+        // Green landscape
+        ctx.fillStyle = `#4b7a47`;
+        ctx.fillRect(0, h * 0.50, w, h * 0.50);
+        // Eco-campus building & recycling pavilion (Pin 3)
+        ctx.fillStyle = `#e8e0d2`;
+        ctx.fillRect(w * 0.38, h * 0.44, w * 0.22, h * 0.16);
+        ctx.fillStyle = `#366948`; // Green roof
+        ctx.fillRect(w * 0.37, h * 0.42, w * 0.24, h * 0.03);
+        ctx.fillStyle = `#88b5c9`; // Glass facade
+        ctx.fillRect(w * 0.41, h * 0.47, w * 0.16, h * 0.09);
+        // Clean urban canal right-bottom (Pin 2)
+        drawWater(h * 0.64, h, `#347d8c`, `#1f515e`, `230,252,255`);
+        ctx.fillStyle = `#52854d`;
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.60);
+        ctx.lineTo(w * 0.58, h * 0.72);
+        ctx.lineTo(w * 0.45, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // Subtle photographic film grain & soft vignette for realism
+      ctx.fillStyle = `rgba(25, 30, 26, 0.025)`;
+      for (let i = 0; i < 420; i++) {
+        ctx.fillRect(rnd() * w, rnd() * h, 2, 2);
+      }
+      const vig = ctx.createRadialGradient(w * 0.5, h * 0.5, w * 0.28, w * 0.5, h * 0.5, w * 0.75);
+      vig.addColorStop(0, `rgba(0,0,0,0)`);
+      vig.addColorStop(1, `rgba(18,22,18,0.22)`);
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    // Re-render scene cleanly on resize
+    window.addEventListener(`resize`, function() {
+      if (appState.started && !appState.completed) {
+        const canvas = document.getElementById(`scene-canvas`);
+        if (canvas) drawPhotorealisticScene(canvas, LOCATIONS[appState.currentLoc].sceneType, appState.currentLoc);
+      }
+    });
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
